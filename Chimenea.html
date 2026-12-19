@@ -1,0 +1,3087 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta property="og:title" content="Chimenea — Deja que tus amigos llenen tu chimenea" />
+  <meta property="og:description" content="Cuelga una bota con un mensaje, consejo o recomendación. Se abren el 25 de diciembre." />
+  <meta property="og:type" content="website" />
+  <title>Chimenea — Deja que tus amigos llenen tu chimenea</title>
+  <meta name="claude:search" content="Chimenea es una chimenea navideña animada donde los amigos cuelgan botas con un mensaje, consejo o recomendación que se abren el 25 de diciembre. Se puede crear la propia chimenea, elegir paleta de colores, compartir el enlace y guardar un código de acceso. Estilo editorial sereno, con nieve y fuego animados." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #f5f2eb;
+      --bg-surface: #ffffff;
+      --bg-surface-soft: #ede9df;
+      --text-main: #18221e;
+      --text-muted: #5d6862;
+      --border-subtle: rgba(24, 34, 30, 0.12);
+      --accent: #1f3d32;
+      --accent-hover: #162c24;
+      --accent-text: #f7f5ef;
+      --accent-soft: rgba(31, 61, 50, 0.1);
+      --mantel-main: #d8cfc0;
+      --mantel-dark: #b9ae9c;
+      --hearth-wall: #25292e;
+      --hearth-inner: #14171a;
+      --flame-outer: #ea580c;
+      --flame-mid: #f59e0b;
+      --flame-core: #fef08a;
+      --stocking-default: #b83b35;
+      --snow-color: rgba(255, 255, 255, 0.85);
+      --garland-leaf: #2e5947;
+      --garland-berry: #c2413b;
+      --toast-bg: #18221e;
+      --toast-text: #f7f5ef;
+    }
+
+    body[data-theme="nordic-sage"] {
+      --bg-page: #f2f4f0;
+      --bg-surface: #ffffff;
+      --bg-surface-soft: #e6eae2;
+      --text-main: #1a2520;
+      --text-muted: #55645c;
+      --border-subtle: rgba(26, 37, 32, 0.12);
+      --accent: #2c4c3e;
+      --accent-hover: #1e362c;
+      --accent-text: #f5f7f3;
+      --accent-soft: rgba(44, 76, 62, 0.1);
+      --mantel-main: #cfc7b8;
+      --mantel-dark: #afa594;
+      --hearth-wall: #222927;
+      --hearth-inner: #121615;
+      --flame-outer: #e05a2b;
+      --flame-mid: #f2a93b;
+      --flame-core: #fff3b0;
+      --stocking-default: #b94a3e;
+      --garland-leaf: #3b6953;
+      --garland-berry: #c44d43;
+    }
+
+    body[data-theme="petrol-cream"] {
+      --bg-page: #f4f1ea;
+      --bg-surface: #ffffff;
+      --bg-surface-soft: #e8e3d8;
+      --text-main: #15232b;
+      --text-muted: #52636d;
+      --border-subtle: rgba(21, 35, 43, 0.12);
+      --accent: #1d4959;
+      --accent-hover: #13333f;
+      --accent-text: #f4f7f8;
+      --accent-soft: rgba(29, 73, 89, 0.1);
+      --mantel-main: #d5cbb9;
+      --mantel-dark: #b6aa96;
+      --hearth-wall: #1f2a33;
+      --hearth-inner: #10171c;
+      --flame-outer: #ea6227;
+      --flame-mid: #f7b334;
+      --flame-core: #fef6b3;
+      --stocking-default: #c2483b;
+      --garland-leaf: #265c66;
+      --garland-berry: #d14e40;
+    }
+
+    body[data-theme="burgundy-sand"] {
+      --bg-page: #f6efe9;
+      --bg-surface: #ffffff;
+      --bg-surface-soft: #ece1d7;
+      --text-main: #29181b;
+      --text-muted: #6c5559;
+      --border-subtle: rgba(41, 24, 27, 0.12);
+      --accent: #63232c;
+      --accent-hover: #47171e;
+      --accent-text: #faf4f2;
+      --accent-soft: rgba(99, 35, 44, 0.1);
+      --mantel-main: #decab8;
+      --mantel-dark: #bfa691;
+      --hearth-wall: #291c20;
+      --hearth-inner: #150e10;
+      --flame-outer: #e35325;
+      --flame-mid: #f5a623;
+      --flame-core: #fff0ad;
+      --stocking-default: #8f2d3b;
+      --garland-leaf: #395c48;
+      --garland-berry: #b83743;
+    }
+
+    body[data-theme="midnight-gold"] {
+      --bg-page: #141716;
+      --bg-surface: #1d2220;
+      --bg-surface-soft: #262d2a;
+      --text-main: #f3efe6;
+      --text-muted: #a6afa9;
+      --border-subtle: rgba(243, 239, 230, 0.14);
+      --accent: #c99a48;
+      --accent-hover: #b38536;
+      --accent-text: #141716;
+      --accent-soft: rgba(201, 154, 72, 0.16);
+      --mantel-main: #3b3730;
+      --mantel-dark: #292621;
+      --hearth-wall: #111413;
+      --hearth-inner: #080909;
+      --flame-outer: #f06522;
+      --flame-mid: #fbbf24;
+      --flame-core: #fef9c3;
+      --stocking-default: #b54138;
+      --garland-leaf: #2f5c47;
+      --garland-berry: #d44d41;
+      --toast-bg: #f3efe6;
+      --toast-text: #141716;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      transition: background-color 0.35s ease, color 0.35s ease;
+      overflow-x: hidden;
+    }
+
+    .font-editorial {
+      font-family: "Instrument Serif", Georgia, "Times New Roman", serif;
+    }
+
+    .font-editorial-italic {
+      font-family: "Instrument Serif", Georgia, "Times New Roman", serif;
+      font-style: italic;
+    }
+
+    /* Layout shell */
+    .app-shell {
+      position: relative;
+      min-height: 100vh;
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 18px 18px 44px;
+      display: flex;
+      flex-direction: column;
+      z-index: 2;
+    }
+
+    /* Snow layer */
+    .snow-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .snowflake {
+      position: absolute;
+      top: -12px;
+      border-radius: 999px;
+      background-color: var(--snow-color);
+      opacity: 0.7;
+      animation-name: snowFall;
+      animation-timing-function: linear;
+      animation-iteration-count: infinite;
+    }
+
+    @keyframes snowFall {
+      0% {
+        transform: translate3d(0, -12px, 0);
+      }
+      50% {
+        transform: translate3d(12px, 50vh, 0);
+      }
+      100% {
+        transform: translate3d(-8px, 105vh, 0);
+      }
+    }
+
+    /* Top navigation bar */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 4px 2px 14px;
+    }
+
+    .brand-logo {
+      background: transparent;
+      border: none;
+      padding: 4px 0;
+      color: var(--text-main);
+      font-family: "Instrument Serif", Georgia, serif;
+      font-style: italic;
+      font-size: 32px;
+      line-height: 1;
+      letter-spacing: -0.02em;
+      cursor: pointer;
+    }
+
+    .top-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-surface);
+      color: var(--text-main);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s ease, background-color 0.2s ease, opacity 0.2s ease;
+    }
+
+    .icon-btn:hover {
+      background-color: var(--bg-surface-soft);
+    }
+
+    .icon-btn:active {
+      transform: scale(0.95);
+    }
+
+    .lang-btn {
+      height: 34px;
+      padding: 0 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-surface);
+      color: var(--text-main);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    .lang-btn:hover {
+      background-color: var(--bg-surface-soft);
+    }
+
+    .sound-muted-line {
+      opacity: 0.45;
+    }
+
+    /* Views */
+    .view-section {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+    }
+
+    .view-section.is-active {
+      display: flex;
+      animation: fadeSlideUp 0.28s ease;
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Fireplace stage & floating "Colores" pill */
+    .fireplace-stage {
+      position: relative;
+      width: 100%;
+      max-width: 480px;
+      margin: 4px auto 0;
+    }
+
+    .fireplace-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      user-select: none;
+    }
+
+    .flame-outer {
+      transform-origin: 250px 236px;
+      animation: flameFlickerOuter 1.4s ease-in-out infinite alternate;
+    }
+
+    .flame-inner {
+      transform-origin: 250px 236px;
+      animation: flameFlickerInner 0.95s ease-in-out infinite alternate;
+    }
+
+    @keyframes flameFlickerOuter {
+      0% { transform: scaleY(0.94) scaleX(1.02) rotate(-1.5deg); }
+      50% { transform: scaleY(1.05) scaleX(0.97) rotate(1.5deg); }
+      100% { transform: scaleY(0.98) scaleX(1.01) rotate(-0.8deg); }
+    }
+
+    @keyframes flameFlickerInner {
+      0% { transform: scaleY(0.92) translateY(1px); opacity: 0.9; }
+      100% { transform: scaleY(1.08) translateY(-2px); opacity: 1; }
+    }
+
+    .ember-dot {
+      animation: emberRise 2.4s ease-out infinite;
+    }
+
+    .ember-dot--2 {
+      animation-delay: 0.8s;
+    }
+
+    .ember-dot--3 {
+      animation-delay: 1.6s;
+    }
+
+    @keyframes emberRise {
+      0% { transform: translateY(0) scale(1); opacity: 0.85; }
+      100% { transform: translateY(-34px) scale(0.35); opacity: 0; }
+    }
+
+    .colors-pill-btn {
+      position: absolute;
+      right: 12px;
+      bottom: 18px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-surface);
+      color: var(--text-main);
+      font-size: 13px;
+      font-weight: 500;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+      cursor: pointer;
+      transition: transform 0.16s ease, background-color 0.2s ease;
+    }
+
+    .colors-pill-btn:hover {
+      background-color: var(--bg-surface-soft);
+      transform: translateY(-1px);
+    }
+
+    /* Hung stockings shelf (only visible when count > 0) */
+    .stockings-shelf {
+      width: 100%;
+      max-width: 480px;
+      margin-top: 10px;
+      padding: 12px 14px;
+      border-radius: 20px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .stockings-shelf.is-empty {
+      display: none;
+    }
+
+    .stockings-shelf-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .stockings-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(128px, 1fr));
+      gap: 10px;
+    }
+
+    .stocking-item-btn {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 8px;
+      border-radius: 16px;
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      cursor: pointer;
+      transition: transform 0.16s ease, border-color 0.2s ease;
+    }
+
+    .stocking-item-btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+
+    .stocking-sway {
+      display: inline-block;
+      transform-origin: top center;
+      animation: stockingSwing 3.4s ease-in-out infinite;
+    }
+
+    .stocking-item-btn:nth-child(even) .stocking-sway {
+      animation-delay: 0.9s;
+    }
+
+    @keyframes stockingSwing {
+      0%, 100% { transform: rotate(-2.5deg); }
+      50% { transform: rotate(2.5deg); }
+    }
+
+    .stocking-badge-type {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background-color: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .stocking-sender-label {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-main);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+
+    .stocking-sender-label.is-hidden-sender {
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    /* Fireplace metadata & action buttons */
+    .fireplace-meta {
+      width: 100%;
+      max-width: 440px;
+      margin-top: 16px;
+      text-align: center;
+    }
+
+    .fireplace-title {
+      margin: 0;
+      font-family: "Instrument Serif", Georgia, serif;
+      font-style: italic;
+      font-size: 36px;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      font-weight: 400;
+    }
+
+    .fireplace-created {
+      margin: 6px 0 12px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .status-divider {
+      height: 1px;
+      width: 100%;
+      background-color: var(--border-subtle);
+      margin: 12px 0;
+    }
+
+    .status-count {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .status-countdown {
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .owner-pill-banner {
+      margin-top: 12px;
+      padding: 8px 12px;
+      border-radius: 14px;
+      background-color: var(--accent-soft);
+      border: 1px solid var(--border-subtle);
+      font-size: 12px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .owner-pill-banner.is-visible {
+      display: flex;
+    }
+
+    .primary-actions-row {
+      margin-top: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .btn-primary {
+      flex: 1;
+      height: 48px;
+      padding: 0 22px;
+      border-radius: 999px;
+      border: none;
+      background-color: var(--accent);
+      color: var(--accent-text);
+      font-size: 14px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.14s ease;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    .link-underline-btn {
+      background: transparent;
+      border: none;
+      padding: 8px 4px;
+      color: var(--text-main);
+      font-size: 14px;
+      font-weight: 500;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .link-underline-btn:hover {
+      opacity: 0.75;
+    }
+
+    .secondary-links-stack {
+      margin-top: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .subtle-code-link {
+      background: transparent;
+      border: none;
+      padding: 4px 6px;
+      color: var(--text-muted);
+      font-size: 13px;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+    }
+
+    .subtle-code-link:hover {
+      color: var(--text-main);
+    }
+
+    /* Special "Create Your Fireplace" landing view */
+    .create-landing {
+      width: 100%;
+      max-width: 460px;
+      text-align: center;
+      padding-top: 4px;
+    }
+
+    .create-hero-title {
+      margin: 0;
+      font-family: "Instrument Serif", Georgia, serif;
+      font-size: 40px;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      font-weight: 400;
+    }
+
+    .create-hero-subtitle {
+      margin: 10px auto 0;
+      max-width: 360px;
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--text-muted);
+    }
+
+    .floating-ornaments-stage {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      margin: 12px auto 8px;
+      padding: 8px 16px;
+    }
+
+    .ornament-float {
+      position: absolute;
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.07);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 21px;
+      pointer-events: none;
+      z-index: 3;
+      animation: ornamentBob 3.8s ease-in-out infinite;
+    }
+
+    .ornament-float--top-left {
+      top: 18px;
+      left: 0;
+      animation-delay: 0s;
+    }
+
+    .ornament-float--top-right {
+      top: 8px;
+      right: 0;
+      animation-delay: 0.7s;
+    }
+
+    .ornament-float--bottom-left {
+      bottom: 54px;
+      left: -4px;
+      animation-delay: 1.4s;
+    }
+
+    .ornament-float--bottom-right {
+      bottom: 62px;
+      right: -4px;
+      animation-delay: 2.1s;
+    }
+
+    @keyframes ornamentBob {
+      0%, 100% { transform: translateY(0) rotate(-3deg); }
+      50% { transform: translateY(-7px) rotate(3deg); }
+    }
+
+    .create-form-card {
+      margin-top: 10px;
+      padding: 18px;
+      border-radius: 24px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      text-align: left;
+    }
+
+    .field-group {
+      margin-bottom: 14px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .text-input, .select-input, .textarea-input {
+      width: 100%;
+      border-radius: 14px;
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 14px;
+      padding: 11px 13px;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .text-input:focus, .select-input:focus, .textarea-input:focus {
+      border-color: var(--accent);
+    }
+
+    .textarea-input {
+      min-height: 96px;
+      resize: vertical;
+    }
+
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+    }
+
+    .palette-chip {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      padding: 8px 4px;
+      border-radius: 14px;
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-size: 10px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .palette-chip.is-selected {
+      border-color: var(--accent);
+      background-color: var(--accent-soft);
+      font-weight: 700;
+    }
+
+    .palette-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 0, 0, 0.15);
+    }
+
+    .palette-dot--warm { background-color: #1f3d32; }
+    .palette-dot--sage { background-color: #2c4c3e; }
+    .palette-dot--petrol { background-color: #1d4959; }
+    .palette-dot--burgundy { background-color: #63232c; }
+    .palette-dot--midnight { background-color: #c99a48; }
+
+    .code-entry-pill {
+      margin-top: 14px;
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-surface-soft);
+      color: var(--text-main);
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .code-entry-pill strong {
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .donation-footer-row {
+      margin-top: 14px;
+      font-size: 13px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .donation-link-btn {
+      background: transparent;
+      border: none;
+      padding: 0;
+      color: var(--text-main);
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+    }
+
+    /* Category selector (strictly 3 options: Mensaje, Consejo, Recomendación) */
+    .category-pills {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .category-pill-btn {
+      padding: 10px 8px;
+      border-radius: 14px;
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .category-pill-btn.is-active {
+      background-color: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+    }
+
+    .stocking-color-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .color-swatch-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      border: 2px solid transparent;
+      cursor: pointer;
+    }
+
+    .color-swatch-btn--red { background-color: #b83b35; }
+    .color-swatch-btn--forest { background-color: #265945; }
+    .color-swatch-btn--navy { background-color: #24445c; }
+    .color-swatch-btn--plum { background-color: #6b2d4c; }
+    .color-swatch-btn--gold { background-color: #b8832b; }
+
+    .color-swatch-btn.is-selected {
+      box-shadow: 0 0 0 2px var(--bg-surface), 0 0 0 4px var(--text-main);
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(10, 14, 13, 0.56);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 60;
+    }
+
+    .modal-backdrop.is-open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 420px;
+      max-height: 90vh;
+      overflow-y: auto;
+      border-radius: 26px;
+      background-color: var(--bg-surface);
+      color: var(--text-main);
+      border: 1px solid var(--border-subtle);
+      padding: 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-family: "Instrument Serif", Georgia, serif;
+      font-style: italic;
+      font-size: 28px;
+      line-height: 1.1;
+      font-weight: 400;
+    }
+
+    .modal-close-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-size: 16px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .modal-desc {
+      margin: 0 0 14px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--text-muted);
+    }
+
+    .share-link-box {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .social-share-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .social-btn {
+      padding: 10px 8px;
+      border-radius: 14px;
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-size: 12px;
+      font-weight: 600;
+      text-align: center;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .social-btn:hover {
+      background-color: var(--bg-surface-soft);
+    }
+
+    .code-display-box {
+      padding: 12px;
+      border-radius: 16px;
+      background-color: var(--bg-surface-soft);
+      border: 1px dashed var(--border-subtle);
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .code-display-value {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+    }
+
+    .lock-callout {
+      padding: 14px;
+      border-radius: 16px;
+      background-color: var(--bg-surface-soft);
+      border: 1px solid var(--border-subtle);
+      font-size: 13px;
+      line-height: 1.5;
+      margin-top: 10px;
+    }
+
+    /* Toast notification */
+    .toast-msg {
+      position: fixed;
+      left: 50%;
+      bottom: 22px;
+      transform: translate(-50%, 16px);
+      opacity: 0;
+      pointer-events: none;
+      background-color: var(--toast-bg);
+      color: var(--toast-text);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
+      transition: opacity 0.24s ease, transform 0.24s ease;
+      z-index: 80;
+      max-width: 90vw;
+      text-align: center;
+    }
+
+    .toast-msg.is-shown {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+    [hidden] { display: none !important; }
+
+    .visitor-create-btn { margin: 0 auto; max-width: 100%; }
+
+    .boot-preview {
+      display: flex;
+      justify-content: center;
+      padding: 6px 0 12px;
+    }
+
+    .boot-preview .stocking-sway { animation-duration: 3s; }
+
+    .stocking-style-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(70px, 1fr));
+      gap: 8px;
+    }
+
+    .style-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      padding: 8px 4px 6px;
+      border-radius: 14px;
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-page);
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.2s ease;
+    }
+
+    .style-btn:hover { transform: translateY(-1px); }
+
+    .style-btn.is-selected {
+      border-color: var(--text-main);
+      background-color: var(--accent-soft);
+      color: var(--text-main);
+    }
+
+    .field-hint {
+      margin-top: 4px;
+      text-align: right;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .stocking-sender-label.is-mine { color: var(--accent); font-weight: 600; }
+
+    .inspect-boot { display: flex; justify-content: center; margin: 4px 0 12px; }
+
+    .btn-outline.btn-danger-outline {
+      margin-top: 14px;
+      color: #b42318;
+      border-color: rgba(180, 35, 24, 0.35);
+    }
+
+    .btn-outline.btn-danger-outline.is-confirming {
+      background-color: #b42318;
+      border-color: #b42318;
+      color: #fff;
+    }
+
+    /* ===== Abeto-style main screen ===== */
+    .fireplace-meta {
+      max-width: 480px;
+      margin-top: 22px;
+      text-align: left;
+    }
+
+    .fireplace-title {
+      font-size: 34px;
+      line-height: 1.1;
+    }
+
+    .fireplace-created {
+      margin: 6px 0 14px;
+    }
+
+    .status-divider {
+      margin: 14px 0;
+    }
+
+    .status-count {
+      font-weight: 500;
+      font-size: 14px;
+    }
+
+    .primary-actions-row {
+      margin-top: 22px;
+      display: block;
+    }
+
+    .primary-actions-row .btn-primary {
+      width: 100%;
+      height: 54px;
+      font-size: 15px;
+    }
+
+    .secondary-links-stack {
+      margin-top: 18px;
+      gap: 14px;
+    }
+
+    .secondary-links-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 22px;
+    }
+
+    .access-link-btn {
+      background: transparent;
+      border: none;
+      padding: 6px 8px;
+      color: var(--text-main);
+      font-size: 15px;
+      font-weight: 500;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      cursor: pointer;
+    }
+
+    .access-link-btn:hover {
+      opacity: 0.72;
+    }
+
+    /* ===== Bottom sheet for the access code ===== */
+    .modal-backdrop.sheet-backdrop {
+      align-items: flex-end;
+      justify-content: center;
+      padding: 0;
+    }
+
+    .sheet-card {
+      max-width: 520px;
+      max-height: 92vh;
+      border-radius: 28px 28px 0 0;
+      border-bottom: none;
+      padding: 10px 22px calc(26px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .modal-backdrop.sheet-backdrop.is-open .sheet-card {
+      animation: sheetUp 0.32s cubic-bezier(0.22, 0.9, 0.3, 1);
+    }
+
+    @keyframes sheetUp {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+
+    .sheet-handle {
+      width: 38px;
+      height: 4px;
+      border-radius: 999px;
+      background-color: var(--border-subtle);
+      margin: 4px auto 18px;
+    }
+
+    .sheet-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .sheet-title {
+      margin: 0;
+      font-family: "Instrument Serif", Georgia, serif;
+      font-weight: 400;
+      font-size: 30px;
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+    }
+
+    .sheet-desc {
+      margin: 10px 0 18px;
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--text-muted);
+    }
+
+    .code-ticket {
+      border-radius: 18px;
+      background-color: var(--bg-surface-soft);
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .code-ticket-main {
+      padding: 18px 16px 20px;
+      text-align: center;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .ticket-label {
+      display: block;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .ticket-code {
+      display: block;
+      font-family: "Instrument Serif", Georgia, serif;
+      font-size: 40px;
+      line-height: 1.1;
+      letter-spacing: 0.08em;
+      color: var(--text-main);
+      word-break: break-all;
+    }
+
+    .code-ticket-foot {
+      padding: 14px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .ticket-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .ticket-fpid {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-size: 22px;
+      color: var(--text-main);
+      letter-spacing: 0.02em;
+    }
+
+    .ticket-url {
+      display: block;
+      max-width: 100%;
+      padding: 7px 10px;
+      border-radius: 10px;
+      background-color: var(--bg-surface);
+      color: var(--text-main);
+      font-size: 13px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .ticket-url b {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .sheet-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .sheet-actions .btn-primary,
+    .btn-outline {
+      flex: none;
+      width: 100%;
+      height: 52px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .btn-outline {
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-surface);
+      color: var(--text-main);
+      transition: background-color 0.2s ease;
+    }
+
+    .btn-outline:hover {
+      background-color: var(--bg-surface-soft);
+    }
+
+    .sheet-switch-link {
+      display: block;
+      margin: 14px auto 0;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .modal-backdrop.sheet-backdrop.is-open .sheet-card { animation: none; }
+    }
+  </style>
+</head>
+<body data-theme="warm-editorial">
+  <div id="snow-layer" class="snow-layer" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="top-bar">
+      <button id="brand-home-btn" type="button" class="brand-logo">Chimenea</button>
+      <div class="top-controls">
+        <button id="help-btn" type="button" class="icon-btn" aria-label="Ayuda">?</button>
+        <button id="lang-btn" type="button" class="lang-btn" aria-label="Idioma">ES</button>
+        <button id="sound-btn" type="button" class="icon-btn" aria-label="Sonido ambiental">
+          <svg id="sound-icon-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path id="sound-wave-outer" d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- VIEW 1: Main Fireplace View -->
+    <section id="view-fireplace" class="view-section is-active" aria-label="Chimenea principal">
+      <div class="fireplace-stage">
+        <svg id="fireplace-svg" class="fireplace-svg" viewBox="0 0 500 310" role="img" aria-label="Chimenea navideña con fuego y guirnalda">
+          <!-- Back wall recess -->
+          <rect x="78" y="34" width="344" height="248" rx="14" fill="var(--mantel-main)" opacity="0.55" />
+
+          <!-- Garland across mantel -->
+          <path d="M 52 76 Q 150 116 250 82 Q 350 116 448 76" fill="none" stroke="var(--garland-leaf)" stroke-width="11" stroke-linecap="round" />
+          <circle cx="115" cy="94" r="5" fill="var(--garland-berry)" />
+          <circle cx="185" cy="96" r="5" fill="#eab308" />
+          <circle cx="250" cy="83" r="5.5" fill="var(--garland-berry)" />
+          <circle cx="315" cy="96" r="5" fill="#eab308" />
+          <circle cx="385" cy="94" r="5" fill="var(--garland-berry)" />
+
+          <!-- Left & Right columns -->
+          <rect x="66" y="106" width="46" height="178" rx="6" fill="var(--mantel-main)" />
+          <rect x="66" y="106" width="12" height="178" rx="4" fill="var(--mantel-dark)" opacity="0.55" />
+
+          <rect x="388" y="106" width="46" height="178" rx="6" fill="var(--mantel-main)" />
+          <rect x="422" y="106" width="12" height="178" rx="4" fill="var(--mantel-dark)" opacity="0.55" />
+
+          <!-- Mantel shelf -->
+          <rect x="36" y="54" width="428" height="22" rx="8" fill="var(--mantel-main)" />
+          <rect x="44" y="74" width="412" height="7" rx="3.5" fill="var(--mantel-dark)" />
+
+          <!-- Firebox -->
+          <path d="M 122 284 L 122 174 Q 122 126 250 126 Q 378 126 378 174 L 378 284 Z" fill="var(--hearth-wall)" />
+          <path d="M 142 284 L 142 182 Q 142 144 250 144 Q 358 144 358 182 L 358 284 Z" fill="var(--hearth-inner)" />
+
+          <!-- Fire glow -->
+          <ellipse cx="250" cy="246" rx="76" ry="26" fill="var(--flame-outer)" opacity="0.22" />
+
+          <!-- Logs -->
+          <rect x="196" y="254" width="108" height="13" rx="6.5" transform="rotate(-7 250 260)" fill="#5c3a28" />
+          <rect x="196" y="254" width="108" height="13" rx="6.5" transform="rotate(7 250 260)" fill="#43281b" />
+
+          <!-- Animated flames -->
+          <path class="flame-outer" d="M 250 158 C 276 190, 294 218, 282 252 C 274 268, 226 268, 218 252 C 206 218, 224 190, 250 158 Z" fill="var(--flame-outer)" />
+          <path class="flame-inner" d="M 250 186 C 266 208, 274 228, 266 250 C 259 262, 241 262, 234 250 C 226 228, 234 208, 250 186 Z" fill="var(--flame-mid)" />
+          <path d="M 250 214 C 258 226, 261 238, 257 250 C 253 256, 247 256, 243 250 C 239 238, 242 226, 250 214 Z" fill="var(--flame-core)" />
+
+          <!-- Embers -->
+          <circle class="ember-dot" cx="232" cy="210" r="2.4" fill="var(--flame-mid)" />
+          <circle class="ember-dot ember-dot--2" cx="254" cy="198" r="2" fill="var(--flame-core)" />
+          <circle class="ember-dot ember-dot--3" cx="272" cy="214" r="2.2" fill="var(--flame-outer)" />
+
+          <!-- Hearth base -->
+          <rect x="42" y="282" width="416" height="14" rx="6" fill="var(--mantel-main)" />
+          <rect x="52" y="294" width="396" height="6" rx="3" fill="var(--mantel-dark)" />
+        </svg>
+
+        <button id="colors-btn" type="button" class="colors-pill-btn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+          </svg>
+          <span id="colors-btn-label">Colores</span>
+        </button>
+      </div>
+
+      <!-- Hung Stockings List (starts hidden when 0 stockings) -->
+      <div id="stockings-shelf" class="stockings-shelf is-empty">
+        <div class="stockings-shelf-header">
+          <span id="shelf-heading">Botas colgadas</span>
+          <span id="shelf-privacy-note" hidden>Nombres visibles solo para el propietario</span>
+        </div>
+        <ul id="stockings-list" class="stockings-list"></ul>
+      </div>
+
+      <!-- Fireplace Metadata & Actions -->
+      <div class="fireplace-meta">
+        <h1 id="fireplace-heading" class="fireplace-title">La chimenea de Grismardy</h1>
+        <p id="fireplace-created-label" class="fireplace-created">Creada el 17 de diciembre de 2026</p>
+
+        <div class="status-divider"></div>
+
+        <p id="stockings-count-label" class="status-count">0 botas colgadas en la chimenea</p>
+        <p id="unlock-countdown-label" class="status-countdown">Se abren el 25 de diciembre de 2026.</p>
+
+        <div id="owner-status-banner" class="owner-pill-banner">
+          <span id="owner-banner-text">Modo propietario activo</span>
+          <button id="owner-logout-btn" type="button" class="link-underline-btn">Salir</button>
+        </div>
+
+        <div class="primary-actions-row">
+          <button id="share-fireplace-btn" type="button" class="btn-primary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path>
+              <polyline points="16 6 12 2 8 6"></polyline>
+              <line x1="12" y1="2" x2="12" y2="15"></line>
+            </svg>
+            <span id="share-btn-label">Compartir mi chimenea</span>
+          </button>
+          <button id="hang-stocking-btn" type="button" class="btn-primary">Dejar una bota</button>
+        </div>
+
+        <div class="secondary-links-stack">
+          <button id="open-create-view-btn" type="button" class="btn-outline visitor-create-btn">Crea la tuya</button>
+          <button id="open-access-code-btn" type="button" class="access-link-btn">Mi código de acceso</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: "Create Your Fireplace" Special Landing View -->
+    <section id="view-create" class="view-section" aria-label="Crear tu chimenea">
+      <div class="create-landing">
+        <h1 id="create-hero-title" class="create-hero-title">Deja que tus amigos llenen tu chimenea.</h1>
+        <p id="create-hero-subtitle" class="create-hero-subtitle">
+          Te dejan botas con un mensaje, consejo o recomendación dentro. Las abres el 25 de diciembre.
+        </p>
+
+        <div class="floating-ornaments-stage">
+          <div class="ornament-float ornament-float--top-left" aria-hidden="true">🧦</div>
+          <div class="ornament-float ornament-float--top-right" aria-hidden="true">🕯️</div>
+          <div class="ornament-float ornament-float--bottom-left" aria-hidden="true">❄️</div>
+          <div class="ornament-float ornament-float--bottom-right" aria-hidden="true">🎄</div>
+
+          <svg class="fireplace-svg" viewBox="0 0 500 245" role="img" aria-label="Vista previa de chimenea">
+            <path d="M 52 54 Q 150 92 250 60 Q 350 92 448 54" fill="none" stroke="var(--garland-leaf)" stroke-width="10" stroke-linecap="round" />
+            <rect x="74" y="84" width="42" height="146" rx="6" fill="var(--mantel-main)" />
+            <rect x="384" y="84" width="42" height="146" rx="6" fill="var(--mantel-main)" />
+            <rect x="44" y="36" width="412" height="20" rx="8" fill="var(--mantel-main)" />
+            <path d="M 126 230 L 126 146 Q 126 104 250 104 Q 374 104 374 146 L 374 230 Z" fill="var(--hearth-wall)" />
+            <path d="M 146 230 L 146 154 Q 146 120 250 120 Q 354 120 354 154 L 354 230 Z" fill="var(--hearth-inner)" />
+            <path class="flame-outer" d="M 250 136 C 272 162, 286 184, 276 208 C 269 220, 231 220, 224 208 C 214 184, 228 162, 250 136 Z" fill="var(--flame-outer)" />
+            <path class="flame-inner" d="M 250 158 C 263 176, 270 192, 263 208 C 257 216, 243 216, 237 208 C 230 192, 237 176, 250 158 Z" fill="var(--flame-core)" />
+            <rect x="52" y="228" width="396" height="12" rx="5" fill="var(--mantel-main)" />
+          </svg>
+        </div>
+
+        <form id="create-fireplace-form" class="create-form-card">
+          <div class="field-group">
+            <label id="owner-name-label" for="owner-name-input" class="field-label">Tu nombre (propietario de la chimenea)</label>
+            <input id="owner-name-input" type="text" class="text-input" placeholder="Ej. Camila" maxlength="40" required />
+          </div>
+
+          <div class="field-group">
+            <span id="create-palette-label" class="field-label">Elige la paleta de colores de tu chimenea</span>
+            <div class="palette-grid" id="create-palette-grid">
+              <button type="button" class="palette-chip is-selected" data-theme-choice="warm-editorial">
+                <span class="palette-dot palette-dot--warm"></span>
+                <span>Crema</span>
+              </button>
+              <button type="button" class="palette-chip" data-theme-choice="nordic-sage">
+                <span class="palette-dot palette-dot--sage"></span>
+                <span>Salvia</span>
+              </button>
+              <button type="button" class="palette-chip" data-theme-choice="petrol-cream">
+                <span class="palette-dot palette-dot--petrol"></span>
+                <span>Petróleo</span>
+              </button>
+              <button type="button" class="palette-chip" data-theme-choice="burgundy-sand">
+                <span class="palette-dot palette-dot--burgundy"></span>
+                <span>Borgoña</span>
+              </button>
+              <button type="button" class="palette-chip" data-theme-choice="midnight-gold">
+                <span class="palette-dot palette-dot--midnight"></span>
+                <span>Noche</span>
+              </button>
+            </div>
+          </div>
+
+          <button id="submit-create-fireplace-btn" type="submit" class="btn-primary">
+            <span id="submit-create-label">Crear mi chimenea</span>
+          </button>
+        </form>
+
+        <button id="create-view-enter-code-btn" type="button" class="code-entry-pill">
+          <span aria-hidden="true">🔑</span>
+          <span id="already-have-prefix">¿Ya tienes una chimenea?</span>
+          <strong id="already-have-cta">Entra con tu código</strong>
+        </button>
+
+        <div class="donation-footer-row">
+          <span aria-hidden="true">❤️</span>
+          <span id="donation-ask-label">¿Te gusta Chimenea?</span>
+          <button id="open-donate-btn" type="button" class="donation-link-btn">Apóyame con una donación</button>
+        </div>
+
+        <div class="secondary-links-stack">
+          <button id="back-to-fireplace-btn" type="button" class="subtle-code-link">Volver a la chimenea actual</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- MODAL 1: Hang a Stocking -->
+  <div id="modal-hang" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-hang-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="modal-hang-title" class="modal-title">Dejar una bota</h2>
+        <button type="button" class="modal-close-btn" data-close-modal="modal-hang" aria-label="Cerrar">&times;</button>
+      </div>
+      <p id="modal-hang-desc" class="modal-desc">
+        Tu nombre es obligatorio y solo podrá verlo el propietario de la chimenea. El contenido se abrirá el 25 de diciembre.
+      </p>
+
+      <form id="hang-stocking-form">
+        <div class="field-group">
+          <label id="sender-name-label" for="sender-name-input" class="field-label">Tu nombre (obligatorio)</label>
+          <input id="sender-name-input" type="text" class="text-input" placeholder="Escribe tu nombre real" maxlength="45" required />
+        </div>
+
+        <div class="field-group">
+          <span id="category-label" class="field-label">Elige qué quieres dejar</span>
+          <div class="category-pills" id="category-pills">
+            <button type="button" class="category-pill-btn is-active" data-category="message">Mensaje</button>
+            <button type="button" class="category-pill-btn" data-category="advice">Consejo</button>
+            <button type="button" class="category-pill-btn" data-category="recommendation">Recomendación</button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label id="stocking-color-label" class="field-label">Color de tu bota</label>
+          <div class="stocking-color-row" id="stocking-color-row">
+            <button type="button" class="color-swatch-btn color-swatch-btn--red is-selected" data-stocking-color="#b83b35" aria-label="Rojo"></button>
+            <button type="button" class="color-swatch-btn color-swatch-btn--forest" data-stocking-color="#265945" aria-label="Bosque"></button>
+            <button type="button" class="color-swatch-btn color-swatch-btn--navy" data-stocking-color="#24445c" aria-label="Azul"></button>
+            <button type="button" class="color-swatch-btn color-swatch-btn--plum" data-stocking-color="#6b2d4c" aria-label="Ciruela"></button>
+            <button type="button" class="color-swatch-btn color-swatch-btn--gold" data-stocking-color="#b8832b" aria-label="Dorado"></button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <span id="stocking-style-label" class="field-label">Estilo de tu bota</span>
+          <div id="boot-preview" class="boot-preview" aria-hidden="true"></div>
+          <div id="stocking-style-row" class="stocking-style-row" role="group"></div>
+        </div>
+
+        <div class="field-group">
+          <label id="content-label" for="stocking-content-input" class="field-label">Tu mensaje</label>
+          <textarea id="stocking-content-input" class="textarea-input" placeholder="Escribe aquí..." maxlength="400" required></textarea>
+          <div id="content-counter" class="field-hint">0/400</div>
+        </div>
+
+        <button id="submit-hang-btn" type="submit" class="btn-primary">Colgar bota en la chimenea</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 2: Stocking Inspection -->
+  <div id="modal-inspect" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-inspect-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="modal-inspect-title" class="modal-title">Bota navideña</h2>
+        <button type="button" class="modal-close-btn" data-close-modal="modal-inspect" aria-label="Cerrar">&times;</button>
+      </div>
+      <div id="inspect-body"></div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: Access code (bottom sheet) -->
+  <div id="modal-code" class="modal-backdrop sheet-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-code-title">
+    <div class="modal-card sheet-card">
+      <div class="sheet-handle" aria-hidden="true"></div>
+
+      <div id="code-panel-owner">
+        <div class="sheet-header">
+          <h2 id="modal-code-title" class="sheet-title">Guarda tu código de acceso</h2>
+          <button type="button" class="modal-close-btn" data-close-modal="modal-code" aria-label="Cerrar">&times;</button>
+        </div>
+        <p id="modal-code-desc" class="sheet-desc">
+          Con este código entras a tu chimenea desde cualquier teléfono y abres tus botas el 25. Si pierdes el código de acceso, no hay forma de recuperarlo.
+        </p>
+
+        <div class="code-ticket">
+          <div class="code-ticket-main">
+            <span id="current-code-hint-label" class="ticket-label">Código de acceso</span>
+            <span id="displayed-fireplace-code" class="ticket-code">CHIM-2026</span>
+          </div>
+          <div class="code-ticket-foot">
+            <div class="ticket-row">
+              <span id="fp-code-label">Código de la chimenea</span>
+              <span id="displayed-fp-id" class="ticket-fpid">grismardy</span>
+            </div>
+            <div class="ticket-row">
+              <span id="link-end-label">Es el final del link de tu chimenea:</span>
+            </div>
+            <span class="ticket-url">&hellip;/?fp=<b id="displayed-fp-url-id">grismardy</b></span>
+          </div>
+        </div>
+
+        <div class="sheet-actions">
+          <button id="save-code-image-btn" type="button" class="btn-primary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span id="save-image-label">Guardar como imagen</span>
+          </button>
+          <button id="copy-code-btn" type="button" class="btn-outline">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            <span id="copy-code-label">Copiar código de acceso</span>
+          </button>
+          <a id="mail-code-link" class="btn-outline" href="#">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+              <path d="M22 7l-10 6L2 7"></path>
+            </svg>
+            <span id="mail-code-label">Mándame el código por correo</span>
+          </a>
+        </div>
+      </div>
+
+      <div id="code-panel-enter" hidden>
+        <div class="sheet-header">
+          <h2 id="enter-sheet-title" class="sheet-title">Entra con tu código</h2>
+          <button type="button" class="modal-close-btn" data-close-modal="modal-code" aria-label="Cerrar">&times;</button>
+        </div>
+        <p id="enter-sheet-desc" class="sheet-desc">
+          Ingresa el código de acceso de esta chimenea para ver quién dejó cada bota y abrirlas el 25.
+        </p>
+        <form id="verify-code-form">
+          <div class="field-group">
+            <label id="enter-code-label" for="access-code-input" class="field-label">Código de acceso</label>
+            <input id="access-code-input" type="text" class="text-input" placeholder="XXXX-XXXX" maxlength="14" autocomplete="off" autocapitalize="characters" required />
+          </div>
+          <button id="verify-code-btn" type="submit" class="btn-primary">Entrar como propietario</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 4: Share Modal -->
+  <div id="modal-share" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-share-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="modal-share-title" class="modal-title">Compartir chimenea</h2>
+        <button type="button" class="modal-close-btn" data-close-modal="modal-share" aria-label="Cerrar">&times;</button>
+      </div>
+      <p id="modal-share-desc" class="modal-desc">
+        Comparte este enlace para que tus amigos cuelguen su bota con un mensaje, consejo o recomendación.
+      </p>
+
+      <div class="share-link-box">
+        <input id="share-url-input" type="text" class="text-input" readonly />
+        <button id="copy-link-btn" type="button" class="btn-primary">Copiar</button>
+      </div>
+
+      <div class="social-share-grid">
+        <a id="share-whatsapp-link" class="social-btn" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        <a id="share-x-link" class="social-btn" target="_blank" rel="noopener noreferrer">X (Twitter)</a>
+        <a id="share-facebook-link" class="social-btn" target="_blank" rel="noopener noreferrer">Facebook</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 5: Colors Selector Modal -->
+  <div id="modal-colors" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-colors-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="modal-colors-title" class="modal-title">Colores de la chimenea</h2>
+        <button type="button" class="modal-close-btn" data-close-modal="modal-colors" aria-label="Cerrar">&times;</button>
+      </div>
+      <p class="modal-desc">Elige una paleta para la chimenea y el entorno.</p>
+      <div class="palette-grid" id="modal-palette-grid">
+        <button type="button" class="palette-chip is-selected" data-theme-choice="warm-editorial">
+          <span class="palette-dot palette-dot--warm"></span>
+          <span>Crema</span>
+        </button>
+        <button type="button" class="palette-chip" data-theme-choice="nordic-sage">
+          <span class="palette-dot palette-dot--sage"></span>
+          <span>Salvia</span>
+        </button>
+        <button type="button" class="palette-chip" data-theme-choice="petrol-cream">
+          <span class="palette-dot palette-dot--petrol"></span>
+          <span>Petróleo</span>
+        </button>
+        <button type="button" class="palette-chip" data-theme-choice="burgundy-sand">
+          <span class="palette-dot palette-dot--burgundy"></span>
+          <span>Borgoña</span>
+        </button>
+        <button type="button" class="palette-chip" data-theme-choice="midnight-gold">
+          <span class="palette-dot palette-dot--midnight"></span>
+          <span>Noche</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 6: Help Modal -->
+  <div id="modal-help" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-help-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="modal-help-title" class="modal-title">Cómo funciona Chimenea</h2>
+        <button type="button" class="modal-close-btn" data-close-modal="modal-help" aria-label="Cerrar">&times;</button>
+      </div>
+      <p class="modal-desc">
+        1. Cada chimenea inicia vacía (0 botas) y muestra una bota solo cuando alguien deja una.
+      </p>
+      <p class="modal-desc">
+        2. Al dejar una bota, debes escribir tu nombre y elegir entre <strong>Mensaje</strong>, <strong>Consejo</strong> o <strong>Recomendación</strong>.
+      </p>
+      <p class="modal-desc">
+        3. También puedes elegir el color y el estilo de tu bota. El mensaje de cada bota permanece bloqueado hasta el <strong>25 de diciembre de 2026</strong>.
+      </p>
+      <button type="button" data-close-modal="modal-help" class="btn-primary">Entendido</button>
+    </div>
+  </div>
+
+  <!-- MODAL 7: Donation Modal -->
+  <div id="modal-donate" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-donate-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="modal-donate-title" class="modal-title">Apóyame con una donación</h2>
+        <button type="button" class="modal-close-btn" data-close-modal="modal-donate" aria-label="Cerrar">&times;</button>
+      </div>
+      <p class="modal-desc">
+        Chimenea es gratuita y está diseñada para compartir mensajes, consejos y recomendaciones en Navidad. ¡Gracias por ser parte!
+      </p>
+      <button id="donate-thanks-btn" type="button" class="btn-primary">Enviar un saludo navideño</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast-msg" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const UNLOCK_DATE = new Date(2026, 11, 25, 0, 0, 0);
+      const STORAGE_PREFIX = "chimenea_app_v2_";
+      const ACTIVE_ID_KEY = STORAGE_PREFIX + "active_fireplace_id";
+
+      const CATEGORIES = {
+        message: { es: "Mensaje", en: "Message", pt: "Mensagem", placeholderEs: "Escribe tu mensaje navideño...", placeholderEn: "Write your holiday message...", placeholderPt: "Escreva sua mensagem de Natal..." },
+        advice: { es: "Consejo", en: "Advice", pt: "Conselho", placeholderEs: "Comparte un consejo útil...", placeholderEn: "Share helpful advice...", placeholderPt: "Compartilhe um conselho..." },
+        recommendation: { es: "Recomendación", en: "Recommendation", pt: "Recomendação", placeholderEs: "Recomienda una película, libro, canción o lugar...", placeholderEn: "Recommend a movie, book, song, or place...", placeholderPt: "Recomende um filme, livro, música ou lugar..." }
+      };
+
+      const I18N = {
+        es: {
+          brand: "Chimenea",
+          colors: "Colores",
+          fireplaceOf: (owner) => `La chimenea de ${owner}`,
+          createdOn: (dateStr) => `Creada el ${dateStr}`,
+          stockingsCount: (n) => n === 1 ? "1 bota colgada en la chimenea" : `${n} botas colgadas en la chimenea`,
+          unlockDateLabel: "Se abren el 25 de diciembre de 2026.",
+          countdownPrefix: (d) => d <= 1 ? "Se abren mañana, el 25 de diciembre." : `Se abren en ${d} días, el 25 de diciembre.`,
+          unlockedLabel: "¡Ya es 25 de diciembre de 2026! Las botas están listas para abrirse.",
+          shareBtn: "Compartir mi chimenea",
+          hangLink: "Dejar una bota",
+          createLink: "Crea la tuya",
+          accessCodeLink: "Mi código de acceso",
+          shelfHeading: "Botas colgadas",
+          shelfPrivacy: "Nombres visibles solo para el propietario",
+          hiddenSender: "Remitente privado",
+          ownerBanner: (code) => `Propietario verificado · Código ${code}`,
+          logoutBtn: "Salir",
+          createHeroTitle: "Deja que tus amigos llenen tu chimenea.",
+          createHeroSubtitle: "Te dejan botas con un mensaje, consejo o recomendación dentro. Las abres el 25 de diciembre.",
+          ownerNameLabel: "Tu nombre (propietario de la chimenea)",
+          createPaletteLabel: "Elige la paleta de colores de tu chimenea",
+          submitCreateBtn: "Crear mi chimenea",
+          alreadyPrefix: "¿Ya tienes una chimenea?",
+          alreadyCta: "Entra con tu código",
+          donationAsk: "¿Te gusta Chimenea?",
+          donationCta: "Apóyame con una donación",
+          backFireplace: "Volver a la chimenea actual",
+          senderNameLabel: "Tu nombre (obligatorio)",
+          categoryLabel: "Elige qué quieres dejar",
+          stockingColorLabel: "Color de tu bota",
+          contentLabel: (catName) => `Tu ${catName.toLowerCase()}`,
+          submitHangBtn: "Colgar bota en la chimenea",
+          lockedMessage: (dateStr) => `Esta bota está sellada hasta el ${dateStr} a las 00:00. Nadie puede leer su contenido antes de esa fecha.`,
+          ownerOnlySenderNote: "Solo tú (como propietario autenticado) puedes ver el nombre de quien dejó esta bota.",
+          toastCreated: (code) => `Chimenea creada. Tu código único es ${code}`,
+          toastHung: "Bota colgada en la chimenea.",
+          toastOwnerOk: "Código verificado. Ahora ves los nombres de los remitentes.",
+          toastCodeErr: "El código no coincide con esta chimenea.",
+          toastCopied: "Enlace copiado al portapapeles."
+        },
+        en: {
+          brand: "Chimenea",
+          colors: "Colors",
+          fireplaceOf: (owner) => `${owner}'s Fireplace`,
+          createdOn: (dateStr) => `Created on ${dateStr}`,
+          stockingsCount: (n) => n === 1 ? "1 stocking hung on the fireplace" : `${n} stockings hung on the fireplace`,
+          unlockDateLabel: "They open on December 25, 2026.",
+          countdownPrefix: (d) => d <= 1 ? "They open tomorrow, on December 25." : `They open in ${d} days, on December 25.`,
+          unlockedLabel: "It's December 25, 2026! Stockings are ready to open.",
+          shareBtn: "Share my fireplace",
+          hangLink: "Leave a stocking",
+          createLink: "Create yours",
+          accessCodeLink: "My access code",
+          shelfHeading: "Hung stockings",
+          shelfPrivacy: "Sender names visible only to owner",
+          hiddenSender: "Private sender",
+          ownerBanner: (code) => `Owner verified · Code ${code}`,
+          logoutBtn: "Sign out",
+          createHeroTitle: "Let your friends fill your fireplace.",
+          createHeroSubtitle: "They leave stockings with a message, advice, or recommendation inside. You open them on December 25.",
+          ownerNameLabel: "Your name (fireplace owner)",
+          createPaletteLabel: "Choose your fireplace color palette",
+          submitCreateBtn: "Create my fireplace",
+          alreadyPrefix: "Already have a fireplace?",
+          alreadyCta: "Enter with your code",
+          donationAsk: "Like Chimenea?",
+          donationCta: "Support me with a donation",
+          backFireplace: "Back to current fireplace",
+          senderNameLabel: "Your name (required)",
+          categoryLabel: "Choose what to leave",
+          stockingColorLabel: "Your stocking color",
+          contentLabel: (catName) => `Your ${catName.toLowerCase()}`,
+          submitHangBtn: "Hang stocking on fireplace",
+          lockedMessage: (dateStr) => `This stocking is sealed until ${dateStr} at 00:00. No one can read its content before then.`,
+          ownerOnlySenderNote: "Only you (as the authenticated owner) can see who left this stocking.",
+          toastCreated: (code) => `Fireplace created. Your unique code is ${code}`,
+          toastHung: "Stocking hung on the fireplace.",
+          toastOwnerOk: "Code verified. Sender names are now visible.",
+          toastCodeErr: "Code does not match this fireplace.",
+          toastCopied: "Link copied to clipboard."
+        },
+        pt: {
+          brand: "Chimenea",
+          colors: "Cores",
+          fireplaceOf: (owner) => `A lareira de ${owner}`,
+          createdOn: (dateStr) => `Criada em ${dateStr}`,
+          stockingsCount: (n) => n === 1 ? "1 meia pendurada na lareira" : `${n} meias penduradas na lareira`,
+          unlockDateLabel: "Abrem em 25 de dezembro de 2026.",
+          countdownPrefix: (d) => d <= 1 ? "Abrem amanhã, em 25 de dezembro." : `Abrem em ${d} dias, em 25 de dezembro.`,
+          unlockedLabel: "É 25 de dezembro de 2026! As meias podem ser abertas.",
+          shareBtn: "Compartilhar minha lareira",
+          hangLink: "Deixar uma meia",
+          createLink: "Crie a sua",
+          accessCodeLink: "Meu código de acesso",
+          shelfHeading: "Meias penduradas",
+          shelfPrivacy: "Nomes visíveis apenas para o proprietário",
+          hiddenSender: "Remetente privado",
+          ownerBanner: (code) => `Proprietário verificado · Código ${code}`,
+          logoutBtn: "Sair",
+          createHeroTitle: "Deixe seus amigos encherem sua lareira.",
+          createHeroSubtitle: "Eles deixam meias com mensagem, conselho ou recomendação dentro. Você abre em 25 de dezembro.",
+          ownerNameLabel: "Seu nome (proprietário da lareira)",
+          createPaletteLabel: "Escolha a paleta de cores da sua lareira",
+          submitCreateBtn: "Criar minha lareira",
+          alreadyPrefix: "Já tem uma lareira?",
+          alreadyCta: "Entre com seu código",
+          donationAsk: "Curte o Chimenea?",
+          donationCta: "Apoie com uma doação",
+          backFireplace: "Voltar para a lareira atual",
+          senderNameLabel: "Seu nome (obrigatório)",
+          categoryLabel: "Escolha o que deixar",
+          stockingColorLabel: "Cor da sua meia",
+          contentLabel: (catName) => `Sua ${catName.toLowerCase()}`,
+          submitHangBtn: "Pendurar meia na lareira",
+          lockedMessage: (dateStr) => `Esta meia fica lacrada até ${dateStr} às 00:00. Ninguém pode ler o conteúdo antes disso.`,
+          ownerOnlySenderNote: "Apenas você (como proprietário autenticado) pode ver quem deixou esta meia.",
+          toastCreated: (code) => `Lareira criada. Seu código único é ${code}`,
+          toastHung: "Meia pendurada na lareira.",
+          toastOwnerOk: "Código verificado. Nomes agora visíveis.",
+          toastCodeErr: "O código não corresponde a esta lareira.",
+          toastCopied: "Link copiado para a área de transferência."
+        }
+      };
+
+      const state = {
+        lang: "es",
+        theme: "warm-editorial",
+        soundEnabled: true,
+        audioCtx: null,
+        fireplace: null,
+        ownerCode: "",
+        isOwnerAuthenticated: false,
+        selectedCategory: "message",
+        selectedStockingColor: "#b83b35",
+        selectedStyle: "classic",
+        selectedCreateTheme: "warm-editorial"
+      };
+
+      const CODE_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+
+      function generateUniqueCode() {
+        const pick = () => CODE_ALPHABET[Math.floor(Math.random() * CODE_ALPHABET.length)];
+        const part = () => Array.from({ length: 4 }, pick).join("");
+        return `${part()}-${part()}`;
+      }
+
+      const SHEET_TEXT = {
+        es: {
+          title: "Guarda tu código de acceso",
+          desc: "Con este código entras a tu chimenea desde cualquier teléfono y abres tus botas el 25. Si pierdes el código de acceso, no hay forma de recuperarlo.",
+          codeLabel: "Código de acceso",
+          fpCode: "Código de la chimenea",
+          linkEnd: "Es el final del link de tu chimenea:",
+          saveImage: "Guardar como imagen",
+          copyCode: "Copiar código de acceso",
+          mailCode: "Mándame el código por correo",
+          enterTitle: "Entra con tu código",
+          enterDesc: "Ingresa el código de acceso de esta chimenea para ver quién dejó cada bota y abrirlas el 25.",
+          enterBtn: "Entrar como propietario",
+          imgNote: "Queda en tu teléfono, como una foto. No la subas a redes.",
+          toastCodeCopied: "Código copiado.",
+          toastImageSaved: "Imagen guardada.",
+          toastImageErr: "No se pudo guardar la imagen. Copia el código en su lugar.",
+          enterWithCode: "Entrar con mi código",
+          hangDesc: "Dale estilo a tu bota y déjale un mensaje. Se abrirá el 25 de diciembre.",
+          styleLabel: "Estilo de tu bota",
+          styleNames: { classic: "Clásica", stripes: "Rayas", dots: "Lunares", snow: "Nieve", hearts: "Corazones", stars: "Estrellas", plaid: "Cuadros" },
+          deleteMine: "Eliminar mi bota",
+          deleteConfirm: "¿Seguro? Toca otra vez para eliminar",
+          toastDeleted: "Bota eliminada.",
+          deleteFailed: "No se pudo eliminar la bota.",
+          yourBoot: "Tu bota",
+          yourMessage: "Tu mensaje",
+          fromLabel: (n) => `De: ${n}`,
+          toastNetErr: "No se pudo conectar. Revisa tu internet e inténtalo de nuevo.",
+          toastNotFound: "No encontramos esa chimenea.",
+          ownerOnlyOpen: "Esta bota solo la puede abrir el dueño de la chimenea.",
+          mailSubject: "Mi código de acceso de Chimenea",
+          mailBody: (code, url) => `Mi código de acceso: ${code}\n\nMi chimenea: ${url}`
+        },
+        en: {
+          title: "Save your access code",
+          desc: "With this code you can enter your fireplace from any phone and open your stockings on the 25th. If you lose the access code, there is no way to recover it.",
+          codeLabel: "Access code",
+          fpCode: "Fireplace code",
+          linkEnd: "It's the end of your fireplace link:",
+          saveImage: "Save as image",
+          copyCode: "Copy access code",
+          mailCode: "Email me the code",
+          enterTitle: "Enter with your code",
+          enterDesc: "Enter this fireplace's access code to see who left each stocking and open them on the 25th.",
+          enterBtn: "Enter as owner",
+          imgNote: "It stays on your phone, like a photo. Don't post it online.",
+          toastCodeCopied: "Code copied.",
+          toastImageSaved: "Image saved.",
+          toastImageErr: "Could not save the image. Copy the code instead.",
+          enterWithCode: "Enter with my code",
+          hangDesc: "Style your stocking and leave a message. It opens on December 25.",
+          styleLabel: "Your stocking style",
+          styleNames: { classic: "Classic", stripes: "Stripes", dots: "Dots", snow: "Snow", hearts: "Hearts", stars: "Stars", plaid: "Plaid" },
+          deleteMine: "Delete my stocking",
+          deleteConfirm: "Sure? Tap again to delete",
+          toastDeleted: "Stocking deleted.",
+          deleteFailed: "Could not delete the stocking.",
+          yourBoot: "Your stocking",
+          yourMessage: "Your message",
+          fromLabel: (n) => `From: ${n}`,
+          toastNetErr: "Could not connect. Check your internet and try again.",
+          toastNotFound: "We couldn't find that fireplace.",
+          ownerOnlyOpen: "Only the fireplace owner can open this stocking.",
+          mailSubject: "My Chimenea access code",
+          mailBody: (code, url) => `My access code: ${code}\n\nMy fireplace: ${url}`
+        },
+        pt: {
+          title: "Guarde seu código de acesso",
+          desc: "Com este código você entra na sua lareira de qualquer celular e abre suas meias no dia 25. Se perder o código de acesso, não há como recuperá-lo.",
+          codeLabel: "Código de acesso",
+          fpCode: "Código da lareira",
+          linkEnd: "É o final do link da sua lareira:",
+          saveImage: "Salvar como imagem",
+          copyCode: "Copiar código de acesso",
+          mailCode: "Enviar o código por e-mail",
+          enterTitle: "Entre com seu código",
+          enterDesc: "Digite o código de acesso desta lareira para ver quem deixou cada meia e abri-las no dia 25.",
+          enterBtn: "Entrar como proprietário",
+          imgNote: "Fica no seu celular, como uma foto. Não publique nas redes.",
+          toastCodeCopied: "Código copiado.",
+          toastImageSaved: "Imagem salva.",
+          toastImageErr: "Não foi possível salvar a imagem. Copie o código.",
+          enterWithCode: "Entrar com meu código",
+          hangDesc: "Dê estilo à sua meia e deixe uma mensagem. Ela abre em 25 de dezembro.",
+          styleLabel: "Estilo da sua meia",
+          styleNames: { classic: "Clássica", stripes: "Listras", dots: "Bolinhas", snow: "Neve", hearts: "Corações", stars: "Estrelas", plaid: "Xadrez" },
+          deleteMine: "Excluir minha meia",
+          deleteConfirm: "Tem certeza? Toque de novo para excluir",
+          toastDeleted: "Meia excluída.",
+          deleteFailed: "Não foi possível excluir a meia.",
+          yourBoot: "Sua meia",
+          yourMessage: "Sua mensagem",
+          fromLabel: (n) => `De: ${n}`,
+          toastNetErr: "Não foi possível conectar. Verifique sua internet e tente de novo.",
+          toastNotFound: "Não encontramos essa lareira.",
+          ownerOnlyOpen: "Só o dono da lareira pode abrir esta meia.",
+          mailSubject: "Meu código de acesso do Chimenea",
+          mailBody: (code, url) => `Meu código de acesso: ${code}\n\nMinha lareira: ${url}`
+        }
+      };
+
+      function slugifyId(name) {
+        const clean = name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 18);
+        const suffix = Math.random().toString(36).substring(2, 6);
+        return `${clean || "chimenea"}-${suffix}`;
+      }
+
+      function formatLongDate(isoDate, lang) {
+        const dt = new Date(isoDate);
+        const locale = lang === "en" ? "en-US" : lang === "pt" ? "pt-BR" : "es-ES";
+        return dt.toLocaleDateString(locale, { day: "numeric", month: "long", year: "numeric" });
+      }
+
+      const CONFIG = {
+        SUPABASE_URL: "https://hllvphjacrcrrvircwav.supabase.co",
+        SUPABASE_ANON_KEY: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhsbHZwaGphY3JjcnJ2aXJjd2F2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc1NTk4NzAsImV4cCI6MjExMzEzNTg3MH0.ftMA5HiFa6azlL6xXUNgPe9v7KhF0y0cM86OSxLOpXU"
+      };
+      const REMOTE = Boolean(CONFIG.SUPABASE_URL && CONFIG.SUPABASE_ANON_KEY);
+
+      function netErr(err) {
+        const base = SHEET_TEXT[state.lang].toastNetErr;
+        const detail = err && err.message ? ` (${err.status ? err.status + ": " : ""}${err.message})` : "";
+        return base + detail;
+      }
+
+      function normCode(value) {
+        return String(value || "").trim().toUpperCase();
+      }
+
+      function mapFp(j) {
+        return {
+          id: j.id,
+          ownerName: j.owner_name,
+          theme: j.theme || "warm-editorial",
+          createdAt: j.created_at,
+          stockings: (j.stockings || []).map((s) => ({
+            id: s.id,
+            category: s.category,
+            color: s.color,
+            style: s.style || "classic",
+            createdAt: s.created_at,
+            senderName: s.sender_name,
+            content: s.content
+          }))
+        };
+      }
+
+      // ---- Remote (Supabase RPC) ----
+      const remoteApi = {
+        async rpc(name, args) {
+          let res;
+          try {
+            res = await fetch(`${CONFIG.SUPABASE_URL}/rest/v1/rpc/${name}`, {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+                apikey: CONFIG.SUPABASE_ANON_KEY,
+                Authorization: `Bearer ${CONFIG.SUPABASE_ANON_KEY}`
+              },
+              body: JSON.stringify(args)
+            });
+          } catch (networkErr) {
+            const error = new Error("el navegador no pudo llegar a Supabase");
+            error.network = true;
+            throw error;
+          }
+          if (!res.ok) {
+            let msg = res.statusText;
+            try { msg = (await res.json()).message || msg; } catch (err) { /* ignore */ }
+            const error = new Error(msg);
+            error.status = res.status;
+            throw error;
+          }
+          const text = await res.text();
+          return text ? JSON.parse(text) : null;
+        },
+        async createFireplace({ id, ownerName, theme, code }) {
+          return mapFp(await this.rpc("create_fireplace", { p_id: id, p_owner: ownerName, p_theme: theme, p_code: code }));
+        },
+        async getFireplace(id) {
+          const j = await this.rpc("get_fireplace", { p_id: id });
+          return j ? mapFp(j) : null;
+        },
+        async hangStocking(fpId, s) {
+          return await this.rpc("hang_stocking", {
+            p_fp: fpId, p_sender: s.senderName, p_category: s.category, p_color: s.color,
+            p_content: s.content, p_style: s.style || "classic", p_token: s.token || ""
+          });
+        },
+        async deleteStockingMine(fpId, id, token) {
+          return await this.rpc("delete_stocking_mine", { p_fp: fpId, p_id: id, p_token: token });
+        },
+        async getOwnerView(id, code) {
+          const j = await this.rpc("owner_view", { p_id: id, p_code: code });
+          return j ? mapFp(j) : null;
+        },
+        async loginWithCode(code) {
+          return await this.rpc("login_with_code", { p_code: code });
+        },
+        async setTheme(id, code, theme) {
+          await this.rpc("set_theme", { p_id: id, p_code: code, p_theme: theme });
+        }
+      };
+
+      // ---- Local demo (localStorage) ----
+      const localApi = {
+        read(id) {
+          try { return JSON.parse(localStorage.getItem(STORAGE_PREFIX + "fp_" + id)); } catch (err) { return null; }
+        },
+        write(rec) {
+          try { localStorage.setItem(STORAGE_PREFIX + "fp_" + rec.id, JSON.stringify(rec)); } catch (err) { /* ignore */ }
+        },
+        toFp(rec, asOwner) {
+          return {
+            id: rec.id,
+            ownerName: rec.ownerName,
+            theme: rec.theme,
+            createdAt: rec.createdAt,
+            stockings: rec.stockings.map((s) => asOwner
+              ? { id: s.id, category: s.category, color: s.color, style: s.style, createdAt: s.createdAt, senderName: s.senderName, content: isUnlockedByDate() ? s.content : null }
+              : { id: s.id, category: s.category, color: s.color, style: s.style, createdAt: s.createdAt })
+          };
+        },
+        async createFireplace({ id, ownerName, theme, code }) {
+          const rec = { id, ownerName, theme, accessCode: code, createdAt: new Date().toISOString(), stockings: [] };
+          this.write(rec);
+          return this.toFp(rec, false);
+        },
+        async getFireplace(id) {
+          const rec = this.read(id);
+          return rec ? this.toFp(rec, false) : null;
+        },
+        async hangStocking(fpId, s) {
+          const rec = this.read(fpId);
+          if (!rec) throw new Error("not found");
+          const id = "stk_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+          rec.stockings.push({
+            id, senderName: s.senderName, category: s.category, color: s.color, style: s.style || "classic",
+            content: s.content, token: s.token || "", createdAt: new Date().toISOString()
+          });
+          this.write(rec);
+          return id;
+        },
+        async deleteStockingMine(fpId, id, token) {
+          const rec = this.read(fpId);
+          if (!rec || !token) return false;
+          const before = rec.stockings.length;
+          rec.stockings = rec.stockings.filter((x) => !(x.id === id && x.token === token));
+          this.write(rec);
+          return rec.stockings.length < before;
+        },
+        async getOwnerView(id, code) {
+          const rec = this.read(id);
+          return rec && rec.accessCode === code ? this.toFp(rec, true) : null;
+        },
+        async loginWithCode(code) {
+          try {
+            for (let i = 0; i < localStorage.length; i++) {
+              const key = localStorage.key(i);
+              if (key && key.indexOf(STORAGE_PREFIX + "fp_") === 0) {
+                const rec = JSON.parse(localStorage.getItem(key));
+                if (rec && rec.accessCode === code) return rec.id;
+              }
+            }
+          } catch (err) { /* ignore */ }
+          return null;
+        },
+        async setTheme(id, code, theme) {
+          const rec = this.read(id);
+          if (rec && rec.accessCode === code) { rec.theme = theme; this.write(rec); }
+        }
+      };
+
+      const api = REMOTE ? remoteApi : localApi;
+
+      // ---- Botas dibujadas con estilo ----
+      const STOCKING_STYLES = ["classic", "stripes", "dots", "snow", "hearts", "stars", "plaid"];
+      let bootUid = 0;
+
+      function starPoints(cx, cy, r) {
+        const pts = [];
+        for (let i = 0; i < 10; i++) {
+          const rad = i % 2 === 0 ? r : r * 0.45;
+          const ang = -Math.PI / 2 + (i * Math.PI) / 5;
+          pts.push(`${(cx + rad * Math.cos(ang)).toFixed(2)},${(cy + rad * Math.sin(ang)).toFixed(2)}`);
+        }
+        return pts.join(" ");
+      }
+
+      function heartPath(cx, cy, k) {
+        return `M ${cx} ${cy + 2.4 * k} C ${cx - 4.4 * k} ${cy - 0.8 * k}, ${cx - 2 * k} ${cy - 4.2 * k}, ${cx} ${cy - 1.6 * k} C ${cx + 2 * k} ${cy - 4.2 * k}, ${cx + 4.4 * k} ${cy - 0.8 * k}, ${cx} ${cy + 2.4 * k} Z`;
+      }
+
+      function bootSvg(color, style, w, h) {
+        const id = "boot" + (++bootUid);
+        const shape = "M 13 9 L 23 9 L 23 24 C 23 28, 31 28, 31 34 C 31 38, 26 40, 20 40 C 14 40, 11 36, 11 31 Z";
+        const c = color || "#b83b35";
+        let deco = "";
+        switch (style) {
+          case "stripes":
+            deco = [0, 1, 2, 3, 4].map((i) => `<path d="M 6 ${15 + i * 6} L 36 ${6 + i * 6}" stroke="#fff" stroke-width="2.4" opacity="0.8" />`).join("");
+            break;
+          case "dots":
+            deco = [[17, 17, 1.7], [21, 22, 1.7], [16.5, 27, 1.9], [25, 30, 1.9], [20, 35, 1.7], [28, 35, 1.5], [14.5, 33, 1.3]]
+              .map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" opacity="0.85" />`).join("");
+            break;
+          case "snow":
+            deco = [[17, 18], [21, 27], [27, 33], [16, 33], [21, 37]].map(([x, y]) =>
+              `<g stroke="#fff" stroke-width="1" stroke-linecap="round" opacity="0.9">` +
+              [0, 60, 120].map((a) => `<line x1="${x}" y1="${y - 2.6}" x2="${x}" y2="${y + 2.6}" transform="rotate(${a} ${x} ${y})" />`).join("") + `</g>`).join("");
+            break;
+          case "hearts":
+            deco = [[17, 17, 0.9], [22, 24, 0.9], [16.5, 30, 1], [26, 33, 0.9], [20, 36.5, 0.7]]
+              .map(([x, y, k]) => `<path d="${heartPath(x, y, k)}" fill="#fff" opacity="0.88" />`).join("");
+            break;
+          case "stars":
+            deco = [[17, 17, 2.6], [22, 24, 2.4], [16.5, 30, 2.6], [26, 33, 2.4], [20.5, 37, 1.9]]
+              .map(([x, y, r]) => `<polygon points="${starPoints(x, y, r)}" fill="#f6d77a" />`).join("");
+            break;
+          case "plaid":
+            deco = [15.5, 20, 25, 30].map((x) => `<rect x="${x}" y="8" width="2" height="34" fill="#fff" opacity="0.32" />`).join("") +
+                   [16, 22, 28, 34].map((y) => `<rect x="8" y="${y}" width="26" height="2" fill="#fff" opacity="0.32" />`).join("");
+            break;
+          default:
+            deco = `<path d="M 11 31 C 11 36, 14 40, 20 40 L 20 35 C 15 35, 13 33, 11 31 Z" fill="#fff" opacity="0.85" />` +
+                   `<ellipse cx="27" cy="33" rx="3.6" ry="3" fill="#fff" opacity="0.5" />`;
+        }
+        return `<svg width="${w}" height="${h}" viewBox="0 0 36 42" aria-hidden="true">` +
+          `<defs><clipPath id="${id}"><path d="${shape}" /></clipPath></defs>` +
+          `<path d="${shape}" fill="${c}" />` +
+          `<g clip-path="url(#${id})">${deco}</g>` +
+          `<rect x="11" y="2" width="14" height="7" rx="2.5" fill="#f3efe6" stroke="#18221e" stroke-opacity="0.2" />` +
+          `</svg>`;
+      }
+
+      function renderBootPicker() {
+        const st = SHEET_TEXT[state.lang];
+        const row = document.getElementById("stocking-style-row");
+        const preview = document.getElementById("boot-preview");
+        if (!row || !preview) return;
+        row.innerHTML = "";
+        STOCKING_STYLES.forEach((key) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "style-btn" + (state.selectedStyle === key ? " is-selected" : "");
+          btn.setAttribute("aria-pressed", state.selectedStyle === key ? "true" : "false");
+          btn.innerHTML = bootSvg(state.selectedStockingColor, key, 30, 35) + `<span>${st.styleNames[key]}</span>`;
+          btn.addEventListener("click", () => {
+            state.selectedStyle = key;
+            renderBootPicker();
+          });
+          row.appendChild(btn);
+        });
+        preview.innerHTML = `<span class="stocking-sway">${bootSvg(state.selectedStockingColor, state.selectedStyle, 76, 89)}</span>`;
+      }
+
+      function mineKey(fpId) { return STORAGE_PREFIX + "mine_" + fpId; }
+      function getMine(fpId) {
+        try { return JSON.parse(localStorage.getItem(mineKey(fpId))) || {}; } catch (err) { return {}; }
+      }
+      function saveMine(fpId, stockingId, data) {
+        const all = getMine(fpId);
+        all[stockingId] = data;
+        try { localStorage.setItem(mineKey(fpId), JSON.stringify(all)); } catch (err) { /* ignore */ }
+      }
+      function removeMine(fpId, stockingId) {
+        const all = getMine(fpId);
+        delete all[stockingId];
+        try { localStorage.setItem(mineKey(fpId), JSON.stringify(all)); } catch (err) { /* ignore */ }
+      }
+      function randomToken() {
+        const bytes = new Uint8Array(16);
+        (window.crypto || window.msCrypto).getRandomValues(bytes);
+        return Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
+      }
+
+      async function deleteStockingFlow(item) {
+        const st = SHEET_TEXT[state.lang];
+        try {
+          const mine = getMine(state.fireplace.id)[item.id];
+          const ok = mine ? await api.deleteStockingMine(state.fireplace.id, item.id, mine.token) : false;
+          if (ok) removeMine(state.fireplace.id, item.id);
+          if (!ok) throw new Error(st.deleteFailed);
+          await refreshFireplace();
+          closeModal("modal-inspect");
+          renderAllUI();
+          showToast(st.toastDeleted);
+        } catch (err) {
+          showToast(err && err.network ? netErr(err) : st.deleteFailed);
+        }
+      }
+
+      function rememberOwner(id, code) {
+        try { localStorage.setItem(STORAGE_PREFIX + "owner_" + id, code); } catch (err) { /* ignore */ }
+      }
+      function recallOwner(id) {
+        try { return localStorage.getItem(STORAGE_PREFIX + "owner_" + id); } catch (err) { return null; }
+      }
+      function forgetOwner(id) {
+        try { localStorage.removeItem(STORAGE_PREFIX + "owner_" + id); } catch (err) { /* ignore */ }
+      }
+      function setActiveId(id) {
+        try { localStorage.setItem(ACTIVE_ID_KEY, id); } catch (err) { /* ignore */ }
+      }
+
+      async function refreshFireplace() {
+        const id = state.fireplace.id;
+        if (!id) return;
+        const fp = state.isOwnerAuthenticated
+          ? await api.getOwnerView(id, state.ownerCode)
+          : await api.getFireplace(id);
+        if (fp) state.fireplace = fp;
+      }
+
+      async function loadFireplaceById(id) {
+        try {
+          let fp = null;
+          const saved = recallOwner(id);
+          state.isOwnerAuthenticated = false;
+          state.ownerCode = "";
+          if (saved) {
+            fp = await api.getOwnerView(id, saved);
+            if (fp) {
+              state.isOwnerAuthenticated = true;
+              state.ownerCode = saved;
+            } else {
+              forgetOwner(id);
+            }
+          }
+          if (!fp) fp = await api.getFireplace(id);
+          if (!fp) {
+            showToast(SHEET_TEXT[state.lang].toastNotFound);
+            switchView("view-create");
+            return false;
+          }
+          state.fireplace = fp;
+          setActiveId(id);
+          applyTheme(fp.theme || "warm-editorial");
+          renderAllUI();
+          switchView("view-fireplace");
+          return true;
+        } catch (err) {
+          showToast(netErr(err));
+          return false;
+        }
+      }
+
+      function showToast(msg) {
+        const toastEl = document.getElementById("toast");
+        toastEl.textContent = msg;
+        toastEl.classList.add("is-shown");
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(() => {
+          toastEl.classList.remove("is-shown");
+        }, 2800);
+      }
+
+      function playSoftTone(freq, durationSec) {
+        if (!state.soundEnabled) return;
+        try {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (!AudioContextClass) return;
+          if (!state.audioCtx) {
+            state.audioCtx = new AudioContextClass();
+          }
+          if (state.audioCtx.state === "suspended") {
+            state.audioCtx.resume();
+          }
+          const ctx = state.audioCtx;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq, ctx.currentTime);
+          gain.gain.setValueAtTime(0.001, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.04, ctx.currentTime + 0.04);
+          gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + durationSec);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + durationSec);
+        } catch (err) {
+          // Audio blocked or unsupported
+        }
+      }
+
+      function applyTheme(themeName) {
+        state.theme = themeName;
+        document.body.setAttribute("data-theme", themeName);
+        document.querySelectorAll(".palette-chip").forEach((chip) => {
+          chip.classList.toggle("is-selected", chip.getAttribute("data-theme-choice") === themeName);
+        });
+      }
+
+      function switchView(viewId) {
+        document.querySelectorAll(".view-section").forEach((sec) => {
+          sec.classList.toggle("is-active", sec.id === viewId);
+        });
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function openModal(modalId) {
+        const el = document.getElementById(modalId);
+        if (el) el.classList.add("is-open");
+        playSoftTone(523.25, 0.14);
+      }
+
+      function closeModal(modalId) {
+        const el = document.getElementById(modalId);
+        if (el) el.classList.remove("is-open");
+      }
+
+      function isUnlockedByDate() {
+        return new Date().getTime() >= UNLOCK_DATE.getTime();
+      }
+
+      function updateCountdown() {
+        const tr = I18N[state.lang];
+        const countdownEl = document.getElementById("unlock-countdown-label");
+        const now = new Date();
+        const diff = UNLOCK_DATE.getTime() - now.getTime();
+
+        if (diff <= 0) {
+          countdownEl.textContent = tr.unlockedLabel;
+          return;
+        }
+        const days = Math.ceil(diff / 86400000);
+        countdownEl.textContent = tr.countdownPrefix(days);
+      }
+
+      function renderStockings() {
+        const tr = I18N[state.lang];
+        const fp = state.fireplace;
+        const shelfEl = document.getElementById("stockings-shelf");
+        const listEl = document.getElementById("stockings-list");
+        const countLabel = document.getElementById("stockings-count-label");
+
+        countLabel.textContent = tr.stockingsCount(fp.stockings.length);
+
+        if (!fp.stockings.length) {
+          shelfEl.classList.add("is-empty");
+          listEl.innerHTML = "";
+          return;
+        }
+
+        shelfEl.classList.remove("is-empty");
+        listEl.innerHTML = "";
+
+        fp.stockings.forEach((item, idx) => {
+          const li = document.createElement("li");
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "stocking-item-btn";
+          btn.setAttribute("data-stocking-index", String(idx));
+
+          const swaySpan = document.createElement("span");
+          swaySpan.className = "stocking-sway";
+          swaySpan.innerHTML = bootSvg(item.color, item.style, 34, 40);
+
+          const catSpan = document.createElement("span");
+          catSpan.className = "stocking-badge-type";
+          const catObj = CATEGORIES[item.category] || CATEGORIES.message;
+          catSpan.textContent = catObj[state.lang] || catObj.es;
+
+          btn.appendChild(swaySpan);
+          btn.appendChild(catSpan);
+
+          const mineHere = Boolean(getMine(fp.id)[item.id]);
+          if (state.isOwnerAuthenticated || mineHere) {
+            const senderSpan = document.createElement("span");
+            senderSpan.className = "stocking-sender-label" + (!state.isOwnerAuthenticated && mineHere ? " is-mine" : "");
+            senderSpan.textContent = state.isOwnerAuthenticated ? item.senderName : SHEET_TEXT[state.lang].yourBoot;
+            btn.appendChild(senderSpan);
+          }
+
+          btn.addEventListener("click", () => inspectStocking(idx));
+          li.appendChild(btn);
+          listEl.appendChild(li);
+        });
+      }
+
+      function inspectStocking(index) {
+        const fp = state.fireplace;
+        const item = fp.stockings[index];
+        if (!item) return;
+
+        const tr = I18N[state.lang];
+        const catObj = CATEGORIES[item.category] || CATEGORIES.message;
+        const catTitle = catObj[state.lang] || catObj.es;
+        const bodyEl = document.getElementById("modal-inspect-title");
+        const contentContainer = document.getElementById("inspect-body");
+
+        bodyEl.textContent = `${catTitle} · #${index + 1}`;
+        contentContainer.innerHTML = "";
+
+        const st = SHEET_TEXT[state.lang];
+        const mine = getMine(fp.id)[item.id];
+        const unlocked = isUnlockedByDate();
+
+        const bootWrap = document.createElement("div");
+        bootWrap.className = "inspect-boot";
+        bootWrap.innerHTML = `<span class="stocking-sway">${bootSvg(item.color, item.style, 64, 75)}</span>`;
+        contentContainer.appendChild(bootWrap);
+
+        if (state.isOwnerAuthenticated || mine) {
+          const metaP = document.createElement("p");
+          metaP.className = "modal-desc";
+          metaP.textContent = state.isOwnerAuthenticated ? st.fromLabel(item.senderName) : st.yourBoot;
+          contentContainer.appendChild(metaP);
+
+          if (state.isOwnerAuthenticated) {
+            const noteP = document.createElement("p");
+            noteP.className = "modal-desc";
+            noteP.textContent = tr.ownerOnlySenderNote;
+            contentContainer.appendChild(noteP);
+          }
+        }
+
+        const lockBox = document.createElement("div");
+        lockBox.className = "lock-callout";
+
+        const ownerCanRead = state.isOwnerAuthenticated && unlocked && item.content != null;
+        if (ownerCanRead) {
+          lockBox.textContent = item.content;
+        } else if (!state.isOwnerAuthenticated && mine && mine.content) {
+          lockBox.textContent = `${st.yourMessage}: ${mine.content}`;
+        } else if (unlocked && !state.isOwnerAuthenticated) {
+          lockBox.textContent = st.ownerOnlyOpen;
+        } else {
+          lockBox.textContent = tr.lockedMessage(formatLongDate(UNLOCK_DATE.toISOString(), state.lang));
+        }
+        contentContainer.appendChild(lockBox);
+
+        // Eliminar: solo el visitante puede eliminar su propia bota
+        if (!state.isOwnerAuthenticated && mine) {
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "btn-outline btn-danger-outline";
+          delBtn.textContent = st.deleteMine;
+          let armed = false;
+          delBtn.addEventListener("click", () => {
+            if (!armed) {
+              armed = true;
+              delBtn.classList.add("is-confirming");
+              delBtn.textContent = st.deleteConfirm;
+              setTimeout(() => {
+                if (armed && delBtn.isConnected) {
+                  armed = false;
+                  delBtn.classList.remove("is-confirming");
+                  delBtn.textContent = st.deleteMine;
+                }
+              }, 4000);
+              return;
+            }
+            delBtn.disabled = true;
+            deleteStockingFlow(item);
+          });
+          contentContainer.appendChild(delBtn);
+        }
+
+        openModal("modal-inspect");
+      }
+
+      function buildShareUrl() {
+        const fp = state.fireplace;
+        return `${window.location.origin}${window.location.pathname}?fp=${encodeURIComponent(fp.id)}`;
+      }
+
+      function renderCodeSheetTexts() {
+        const st = SHEET_TEXT[state.lang];
+        const fp = state.fireplace;
+        document.getElementById("modal-code-title").textContent = st.title;
+        document.getElementById("modal-code-desc").textContent = st.desc;
+        document.getElementById("current-code-hint-label").textContent = st.codeLabel;
+        document.getElementById("fp-code-label").textContent = st.fpCode;
+        document.getElementById("link-end-label").textContent = st.linkEnd;
+        document.getElementById("save-image-label").textContent = st.saveImage;
+        document.getElementById("copy-code-label").textContent = st.copyCode;
+        document.getElementById("mail-code-label").textContent = st.mailCode;
+        document.getElementById("enter-sheet-title").textContent = st.enterTitle;
+        document.getElementById("enter-sheet-desc").textContent = st.enterDesc;
+        document.getElementById("enter-code-label").textContent = st.codeLabel;
+        document.getElementById("verify-code-btn").textContent = st.enterBtn;
+
+        document.getElementById("displayed-fireplace-code").textContent = state.ownerCode;
+        document.getElementById("displayed-fp-id").textContent = fp.id;
+        document.getElementById("displayed-fp-url-id").textContent = fp.id;
+        document.getElementById("mail-code-link").href =
+          "mailto:?subject=" + encodeURIComponent(st.mailSubject) +
+          "&body=" + encodeURIComponent(st.mailBody(state.ownerCode, buildShareUrl()));
+      }
+
+      function openAccessCodeModal() {
+        renderCodeSheetTexts();
+        document.getElementById("code-panel-owner").hidden = !state.isOwnerAuthenticated;
+        document.getElementById("code-panel-enter").hidden = state.isOwnerAuthenticated;
+        document.getElementById("access-code-input").value = "";
+        openModal("modal-code");
+      }
+
+      function copyText(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          return navigator.clipboard.writeText(text).catch(() => legacyCopy(text));
+        }
+        return Promise.resolve(legacyCopy(text));
+      }
+
+      function legacyCopy(text) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (err) { /* ignored */ }
+        document.body.removeChild(ta);
+      }
+
+      function roundedRectPath(ctx, x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.arcTo(x + w, y, x + w, y + h, r);
+        ctx.arcTo(x + w, y + h, x, y + h, r);
+        ctx.arcTo(x, y + h, x, y, r);
+        ctx.arcTo(x, y, x + w, y, r);
+        ctx.closePath();
+      }
+
+      async function saveCodeAsImage() {
+        const st = SHEET_TEXT[state.lang];
+        const fp = state.fireplace;
+        try {
+          try {
+            await Promise.all([
+              document.fonts.load('italic 64px "Instrument Serif"'),
+              document.fonts.load('96px "Instrument Serif"'),
+              document.fonts.load('500 30px "Inter"')
+            ]);
+          } catch (err) { /* fonts fall back */ }
+
+          const cs = getComputedStyle(document.body);
+          const css = (name) => cs.getPropertyValue(name).trim();
+          const W = 1080, H = 1350;
+          const canvas = document.createElement("canvas");
+          canvas.width = W;
+          canvas.height = H;
+          const ctx = canvas.getContext("2d");
+          const serif = '"Instrument Serif", Georgia, serif';
+          const sans = '"Inter", -apple-system, "Segoe UI", sans-serif';
+
+          ctx.fillStyle = css("--bg-page") || "#f5f2eb";
+          ctx.fillRect(0, 0, W, H);
+
+          ctx.textAlign = "center";
+          ctx.fillStyle = css("--text-main");
+          ctx.font = `italic 76px ${serif}`;
+          ctx.fillText("Chimenea", W / 2, 170);
+
+          ctx.fillStyle = css("--text-muted");
+          ctx.font = `500 34px ${sans}`;
+          ctx.fillText(I18N[state.lang].fireplaceOf(fp.ownerName), W / 2, 240);
+
+          const cx = 90, cy = 330, cw = W - 180, ch = 560;
+          ctx.fillStyle = css("--bg-surface-soft");
+          roundedRectPath(ctx, cx, cy, cw, ch, 44);
+          ctx.fill();
+
+          ctx.fillStyle = css("--text-muted");
+          ctx.font = `500 30px ${sans}`;
+          ctx.fillText(st.codeLabel, W / 2, cy + 90);
+
+          ctx.fillStyle = css("--text-main");
+          let size = 120;
+          ctx.font = `${size}px ${serif}`;
+          const codeText = state.ownerCode.split("").join("\u200A");
+          while (ctx.measureText(codeText).width > cw - 80 && size > 50) {
+            size -= 4;
+            ctx.font = `${size}px ${serif}`;
+          }
+          ctx.fillText(codeText, W / 2, cy + 235);
+
+          ctx.strokeStyle = css("--border-subtle");
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(cx + 40, cy + 300);
+          ctx.lineTo(cx + cw - 40, cy + 300);
+          ctx.stroke();
+
+          ctx.textAlign = "left";
+          ctx.fillStyle = css("--text-muted");
+          ctx.font = `500 30px ${sans}`;
+          ctx.fillText(st.fpCode, cx + 48, cy + 378);
+          ctx.textAlign = "right";
+          ctx.fillStyle = css("--text-main");
+          ctx.font = `46px ${serif}`;
+          ctx.fillText(fp.id, cx + cw - 48, cy + 382);
+
+          ctx.textAlign = "left";
+          ctx.fillStyle = css("--text-muted");
+          ctx.font = `500 28px ${sans}`;
+          ctx.fillText(st.linkEnd, cx + 48, cy + 446);
+          ctx.fillStyle = css("--text-main");
+          ctx.font = `600 32px ${sans}`;
+          ctx.fillText("\u2026/?fp=" + fp.id, cx + 48, cy + 506);
+
+          ctx.textAlign = "center";
+          ctx.fillStyle = css("--text-muted");
+          ctx.font = `500 30px ${sans}`;
+          ctx.fillText(st.imgNote, W / 2, 990);
+
+          const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
+          if (!blob) throw new Error("no blob");
+          const dl = window.claude && window.claude.use ? await window.claude.use("downloads") : null;
+          if (dl) {
+            await dl.save({ filename: `chimenea-codigo-${fp.id}.png`, data: blob });
+          } else {
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = `chimenea-codigo-${fp.id}.png`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(() => URL.revokeObjectURL(url), 4000);
+          }
+          showToast(st.toastImageSaved);
+        } catch (err) {
+          if (!(err && err.code === "declined")) showToast(st.toastImageErr);
+        }
+      }
+
+      function updateShareModalLinks() {
+        const fp = state.fireplace;
+        const shareUrl = `${window.location.origin}${window.location.pathname}?fp=${encodeURIComponent(fp.id)}`;
+        const shareText = encodeURIComponent(`${I18N[state.lang].fireplaceOf(fp.ownerName)} — ${shareUrl}`);
+        const encodedUrl = encodeURIComponent(shareUrl);
+
+        document.getElementById("share-url-input").value = shareUrl;
+        document.getElementById("share-whatsapp-link").href = `https://wa.me/?text=${shareText}`;
+        document.getElementById("share-x-link").href = `https://twitter.com/intent/tweet?text=${shareText}`;
+        document.getElementById("share-facebook-link").href = `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`;
+      }
+
+      function renderAllUI() {
+        const tr = I18N[state.lang];
+        const fp = state.fireplace;
+
+        document.documentElement.lang = state.lang;
+        document.getElementById("lang-btn").textContent = state.lang.toUpperCase();
+        document.getElementById("colors-btn-label").textContent = tr.colors;
+
+        document.getElementById("fireplace-heading").textContent = tr.fireplaceOf(fp.ownerName);
+        document.getElementById("fireplace-created-label").textContent = tr.createdOn(formatLongDate(fp.createdAt, state.lang));
+        document.getElementById("share-btn-label").textContent = tr.shareBtn;
+        document.getElementById("hang-stocking-btn").textContent = tr.hangLink;
+        document.getElementById("open-create-view-btn").textContent = tr.createLink;
+        const isOwner = state.isOwnerAuthenticated;
+        document.getElementById("open-access-code-btn").textContent = isOwner
+          ? tr.accessCodeLink
+          : SHEET_TEXT[state.lang].enterWithCode;
+        document.getElementById("share-fireplace-btn").hidden = !isOwner;
+        document.getElementById("colors-btn").hidden = !isOwner;
+        document.getElementById("hang-stocking-btn").hidden = isOwner;
+        document.getElementById("open-create-view-btn").hidden = isOwner;
+        document.getElementById("shelf-heading").textContent = tr.shelfHeading;
+        const shelfNote = document.getElementById("shelf-privacy-note");
+        shelfNote.textContent = tr.shelfPrivacy;
+        shelfNote.hidden = !isOwner;
+
+        const ownerBanner = document.getElementById("owner-status-banner");
+        ownerBanner.classList.toggle("is-visible", state.isOwnerAuthenticated);
+        document.getElementById("owner-banner-text").textContent = tr.ownerBanner(state.ownerCode);
+        document.getElementById("owner-logout-btn").textContent = tr.logoutBtn;
+
+        document.getElementById("create-hero-title").textContent = tr.createHeroTitle;
+        document.getElementById("create-hero-subtitle").textContent = tr.createHeroSubtitle;
+        document.getElementById("owner-name-label").textContent = tr.ownerNameLabel;
+        document.getElementById("create-palette-label").textContent = tr.createPaletteLabel;
+        document.getElementById("submit-create-label").textContent = tr.submitCreateBtn;
+        document.getElementById("already-have-prefix").textContent = tr.alreadyPrefix;
+        document.getElementById("already-have-cta").textContent = tr.alreadyCta;
+        document.getElementById("donation-ask-label").textContent = tr.donationAsk;
+        document.getElementById("open-donate-btn").textContent = tr.donationCta;
+        document.getElementById("back-to-fireplace-btn").textContent = tr.backFireplace;
+        document.getElementById("back-to-fireplace-btn").hidden = !fp.id;
+
+        document.getElementById("sender-name-label").textContent = tr.senderNameLabel;
+        document.getElementById("category-label").textContent = tr.categoryLabel;
+        document.getElementById("stocking-color-label").textContent = tr.stockingColorLabel;
+        document.getElementById("submit-hang-btn").textContent = tr.submitHangBtn;
+        document.getElementById("modal-hang-desc").textContent = SHEET_TEXT[state.lang].hangDesc;
+        document.getElementById("stocking-style-label").textContent = SHEET_TEXT[state.lang].styleLabel;
+        renderBootPicker();
+
+        document.querySelectorAll("#category-pills .category-pill-btn").forEach((btn) => {
+          const catKey = btn.getAttribute("data-category");
+          const catObj = CATEGORIES[catKey];
+          if (catObj) btn.textContent = catObj[state.lang] || catObj.es;
+        });
+
+        const activeCatObj = CATEGORIES[state.selectedCategory] || CATEGORIES.message;
+        const activeCatLabel = activeCatObj[state.lang] || activeCatObj.es;
+        document.getElementById("content-label").textContent = tr.contentLabel(activeCatLabel);
+        const placeholderKey = state.lang === "en" ? "placeholderEn" : state.lang === "pt" ? "placeholderPt" : "placeholderEs";
+        document.getElementById("stocking-content-input").placeholder = activeCatObj[placeholderKey];
+
+        updateCountdown();
+        renderStockings();
+        updateShareModalLinks();
+      }
+
+      function initSnow() {
+        const snowLayer = document.getElementById("snow-layer");
+        const count = 24;
+        for (let i = 0; i < count; i++) {
+          const flake = document.createElement("span");
+          flake.className = "snowflake";
+          const size = 3 + (i % 4);
+          flake.style.width = `${size}px`;
+          flake.style.height = `${size}px`;
+          flake.style.left = `${(i * 4.2) % 100}%`;
+          flake.style.animationDuration = `${9 + (i % 7) * 1.4}s`;
+          flake.style.animationDelay = `${-(i * 0.9)}s`;
+          snowLayer.appendChild(flake);
+        }
+      }
+
+      function bindEvents() {
+        document.getElementById("brand-home-btn").addEventListener("click", () => switchView(state.fireplace.id ? "view-fireplace" : "view-create"));
+        document.getElementById("back-to-fireplace-btn").addEventListener("click", () => switchView("view-fireplace"));
+        document.getElementById("open-create-view-btn").addEventListener("click", () => switchView("view-create"));
+
+        document.getElementById("lang-btn").addEventListener("click", () => {
+          const order = ["es", "en", "pt"];
+          const next = order[(order.indexOf(state.lang) + 1) % order.length];
+          state.lang = next;
+          renderAllUI();
+        });
+
+        document.getElementById("sound-btn").addEventListener("click", () => {
+          state.soundEnabled = !state.soundEnabled;
+          document.getElementById("sound-wave-outer").classList.toggle("sound-muted-line", !state.soundEnabled);
+          if (state.soundEnabled) playSoftTone(659.25, 0.16);
+        });
+
+        document.getElementById("help-btn").addEventListener("click", () => openModal("modal-help"));
+        document.getElementById("colors-btn").addEventListener("click", () => openModal("modal-colors"));
+        document.getElementById("open-access-code-btn").addEventListener("click", openAccessCodeModal);
+        document.getElementById("create-view-enter-code-btn").addEventListener("click", openAccessCodeModal);
+        document.getElementById("open-donate-btn").addEventListener("click", () => openModal("modal-donate"));
+
+        document.getElementById("copy-code-btn").addEventListener("click", () => {
+          copyText(state.ownerCode).then(() => showToast(SHEET_TEXT[state.lang].toastCodeCopied));
+        });
+        document.getElementById("save-code-image-btn").addEventListener("click", saveCodeAsImage);
+
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape") closeModal("modal-code");
+        });
+
+        document.getElementById("donate-thanks-btn").addEventListener("click", () => {
+          closeModal("modal-donate");
+          playSoftTone(783.99, 0.22);
+          showToast("¡Gracias por tu apoyo y buenos deseos navideños!");
+        });
+
+        document.getElementById("share-fireplace-btn").addEventListener("click", () => {
+          updateShareModalLinks();
+          openModal("modal-share");
+        });
+
+        document.getElementById("copy-link-btn").addEventListener("click", () => {
+          const input = document.getElementById("share-url-input");
+          input.select();
+          try {
+            document.execCommand("copy");
+          } catch (err) {
+            // Fallback ignored
+          }
+          showToast(I18N[state.lang].toastCopied);
+        });
+
+        document.getElementById("stocking-content-input").addEventListener("input", (e) => {
+          document.getElementById("content-counter").textContent = `${e.target.value.length}/400`;
+        });
+
+        document.getElementById("hang-stocking-btn").addEventListener("click", () => {
+          openModal("modal-hang");
+        });
+
+        document.querySelectorAll("#category-pills .category-pill-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            document.querySelectorAll("#category-pills .category-pill-btn").forEach((b) => b.classList.remove("is-active"));
+            btn.classList.add("is-active");
+            state.selectedCategory = btn.getAttribute("data-category") || "message";
+            renderAllUI();
+          });
+        });
+
+        document.querySelectorAll("#stocking-color-row .color-swatch-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            document.querySelectorAll("#stocking-color-row .color-swatch-btn").forEach((b) => b.classList.remove("is-selected"));
+            btn.classList.add("is-selected");
+            state.selectedStockingColor = btn.getAttribute("data-stocking-color") || "#b83b35";
+            renderBootPicker();
+          });
+        });
+
+        document.getElementById("hang-stocking-form").addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const senderInput = document.getElementById("sender-name-input");
+          const contentInput = document.getElementById("stocking-content-input");
+          const senderName = senderInput.value.trim();
+          const content = contentInput.value.trim();
+          if (!senderName || !content) return;
+
+          const btn = document.getElementById("submit-hang-btn");
+          btn.disabled = true;
+          try {
+            const token = randomToken();
+            const newId = await api.hangStocking(state.fireplace.id, {
+              senderName,
+              category: state.selectedCategory,
+              color: state.selectedStockingColor,
+              style: state.selectedStyle,
+              content,
+              token
+            });
+            if (newId) saveMine(state.fireplace.id, newId, { token, content, senderName });
+            await refreshFireplace();
+            document.getElementById("content-counter").textContent = "0/400";
+            senderInput.value = "";
+            contentInput.value = "";
+            closeModal("modal-hang");
+            renderAllUI();
+            playSoftTone(587.33, 0.18);
+            showToast(I18N[state.lang].toastHung);
+          } catch (err) {
+            showToast(netErr(err));
+          } finally {
+            btn.disabled = false;
+          }
+        });
+
+        document.querySelectorAll("#create-palette-grid .palette-chip").forEach((chip) => {
+          chip.addEventListener("click", () => {
+            document.querySelectorAll("#create-palette-grid .palette-chip").forEach((c) => c.classList.remove("is-selected"));
+            chip.classList.add("is-selected");
+            state.selectedCreateTheme = chip.getAttribute("data-theme-choice") || "warm-editorial";
+            applyTheme(state.selectedCreateTheme);
+          });
+        });
+
+        document.querySelectorAll("#modal-palette-grid .palette-chip").forEach((chip) => {
+          chip.addEventListener("click", () => {
+            const chosen = chip.getAttribute("data-theme-choice") || "warm-editorial";
+            applyTheme(chosen);
+            closeModal("modal-colors");
+            if (state.isOwnerAuthenticated && state.fireplace.id) {
+              state.fireplace.theme = chosen;
+              api.setTheme(state.fireplace.id, state.ownerCode, chosen).catch(() => {});
+            }
+          });
+        });
+
+        document.getElementById("create-fireplace-form").addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const nameInput = document.getElementById("owner-name-input");
+          const ownerName = nameInput.value.trim();
+          if (!ownerName) return;
+
+          const btn = document.getElementById("submit-create-fireplace-btn");
+          btn.disabled = true;
+          try {
+            const code = generateUniqueCode();
+            const fp = await api.createFireplace({
+              id: slugifyId(ownerName),
+              ownerName,
+              theme: state.selectedCreateTheme,
+              code
+            });
+            state.fireplace = fp;
+            state.ownerCode = code;
+            state.isOwnerAuthenticated = true;
+            rememberOwner(fp.id, code);
+            setActiveId(fp.id);
+            try { history.replaceState(null, "", "?fp=" + encodeURIComponent(fp.id)); } catch (err) { /* ignore */ }
+            applyTheme(fp.theme);
+            nameInput.value = "";
+
+            switchView("view-fireplace");
+            renderAllUI();
+            playSoftTone(659.25, 0.2);
+            openAccessCodeModal();
+          } catch (err) {
+            showToast(netErr(err));
+          } finally {
+            btn.disabled = false;
+          }
+        });
+
+        document.getElementById("verify-code-form").addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const entered = normCode(document.getElementById("access-code-input").value);
+          if (!entered) return;
+          try {
+            const id = await api.loginWithCode(entered);
+            if (!id) {
+              showToast(I18N[state.lang].toastCodeErr);
+              return;
+            }
+            rememberOwner(id, entered);
+            closeModal("modal-code");
+            const ok = await loadFireplaceById(id);
+            if (ok) {
+              try { history.replaceState(null, "", "?fp=" + encodeURIComponent(id)); } catch (err) { /* ignore */ }
+              playSoftTone(783.99, 0.18);
+              showToast(I18N[state.lang].toastOwnerOk);
+            }
+          } catch (err) {
+            showToast(netErr(err));
+          }
+        });
+
+        document.getElementById("owner-logout-btn").addEventListener("click", async () => {
+          forgetOwner(state.fireplace.id);
+          state.isOwnerAuthenticated = false;
+          state.ownerCode = "";
+          try { await refreshFireplace(); } catch (err) { /* keep current view */ }
+          renderAllUI();
+        });
+
+        document.querySelectorAll("[data-close-modal]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const targetId = btn.getAttribute("data-close-modal");
+            if (targetId) closeModal(targetId);
+          });
+        });
+
+        document.querySelectorAll(".modal-backdrop").forEach((backdrop) => {
+          backdrop.addEventListener("click", (e) => {
+            if (e.target === backdrop) {
+              backdrop.classList.remove("is-open");
+            }
+          });
+        });
+      }
+
+      async function bootstrap() {
+        initSnow();
+        state.fireplace = {
+          id: "",
+          ownerName: "…",
+          theme: "warm-editorial",
+          createdAt: new Date().toISOString(),
+          stockings: []
+        };
+        applyTheme("warm-editorial");
+        bindEvents();
+        renderAllUI();
+        setInterval(updateCountdown, 30000);
+
+        const params = new URLSearchParams(window.location.search);
+        let id = params.get("fp");
+        if (!id) {
+          try { id = localStorage.getItem(ACTIVE_ID_KEY); } catch (err) { id = null; }
+        }
+        if (!id) {
+          switchView("view-create");
+          return;
+        }
+        await loadFireplaceById(id);
+      }
+
+      window.addEventListener("DOMContentLoaded", bootstrap);
+    })();
+  </script>
+</body>
+</html>
